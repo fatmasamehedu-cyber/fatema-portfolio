@@ -86,6 +86,39 @@ h1{font-size:clamp(38px,4.4vw,66px);max-width:17ch}
 .cards.view-index .card:hover{transform:none;background:rgba(123,31,53,.04);box-shadow:none}
 .cards.view-index .card::after{display:none}
 
+/* materials */
+.materials{padding:clamp(56px,7vw,104px) clamp(20px,4vw,64px);border-top:1px solid var(--line)}
+.mat-grid{display:grid;gap:clamp(30px,4vw,48px)}
+.mat-group-head{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.mat-group-title{font-family:var(--serif);font-weight:700;font-size:clamp(20px,2.1vw,26px);letter-spacing:-.01em}
+.mat-group-count{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.mat-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+.mat{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:0;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.mat:hover,.mat:focus-visible{transform:translateY(-5px);box-shadow:0 24px 44px -34px rgba(123,31,53,.7);border-color:rgba(123,31,53,.4);outline:none}
+.mat-thumb{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#EADCC6;border-bottom:1px solid var(--line)}
+.mat-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.mat:hover .mat-thumb img{transform:scale(1.03)}
+.mat-play{position:absolute;right:14px;bottom:14px;background:var(--maroon);color:var(--paper);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:8px 13px;border-radius:2px}
+.mat-body{display:grid;gap:8px;padding:20px 22px 22px}
+.mat-title{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.2}
+.mat-line{font-size:14px;color:var(--ink-soft)}
+.mat-meta{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+
+/* slide viewer */
+.viewer{border:0;padding:0;margin:0;inset:0;width:100%;max-width:100%;height:100%;max-height:100%;background:#14100E;color:var(--paper)}
+.viewer::backdrop{background:rgba(20,16,14,.92)}
+.viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 22px;border-bottom:1px solid rgba(251,244,231,.16)}
+.viewer-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(251,244,231,.82)}
+.viewer-tools{display:flex;align-items:center;gap:16px}
+.viewer-count{font-size:11px;letter-spacing:.14em;color:var(--gold)}
+.viewer-close{border:0;background:transparent;color:var(--paper);font-size:26px;line-height:1;padding:0 4px}
+.viewer-stage{position:relative;height:calc(100% - 57px);display:grid;place-items:center;padding:20px 74px}
+#viewer-img{max-width:100%;max-height:100%;background:#fff;box-shadow:0 34px 70px -34px #000}
+.viewer-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:1px solid rgba(251,244,231,.32);background:rgba(20,16,14,.55);color:var(--paper);font-size:22px;line-height:1;display:grid;place-items:center;transition:.2s}
+.viewer-nav:hover{border-color:var(--paper);background:rgba(20,16,14,.85)}
+.viewer-nav.prev{left:16px}
+.viewer-nav.next{right:16px}
+
 /* teacher */
 .teacher{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(26px,5vw,72px);align-items:center;padding:clamp(56px,7vw,110px) clamp(20px,4vw,64px);background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .photo-frame{background:var(--maroon);border-radius:2px;padding:34px 34px 0;overflow:hidden;display:flex;justify-content:center}
@@ -159,6 +192,16 @@ html[dir="rtl"] .path li::before{left:auto;right:0}
   .tags{gap:8px;margin-top:24px}
   .tags span{font-size:10px;padding:6px 11px}
   .work{padding:44px 20px 56px}
+  .materials{padding:44px 20px 56px}
+  .mat-cards{grid-template-columns:1fr}
+  .mat-group-head{margin-bottom:14px}
+  .mat-body{padding:16px 18px 18px}
+  .mat-title{font-size:19px}
+  .viewer-bar{padding:12px 16px}
+  .viewer-stage{height:calc(100% - 53px);padding:10px 8px 68px}
+  .viewer-nav{top:auto;bottom:14px;transform:none}
+  .viewer-nav.prev{left:16px}
+  .viewer-nav.next{right:16px}
   .views{margin:6px 0 0}
   .cards{grid-template-columns:1fr}
   .card{min-height:0;padding:20px}

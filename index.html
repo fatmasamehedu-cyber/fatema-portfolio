@@ -17,6 +17,7 @@
   <a class="brand" href="#top">Fatema Sameh</a>
   <nav class="nav">
     <a href="#work" data-en="Work" data-ar="الشغل">Work</a>
+    <a href="#materials" data-en="Materials" data-ar="موادّ">Materials</a>
     <a href="#teacher" data-en="The teacher" data-ar="المعلمة">The teacher</a>
     <a href="#hello" data-en="Say hello" data-ar="كلّمني">Say hello</a>
   </nav>
@@ -32,7 +33,8 @@
   <div class="field">
     <nav class="nav nav-field">
       <a href="#work" data-en="Work" data-ar="الشغل">Work</a>
-      <a href="#teacher" data-en="The teacher" data-ar="المعلمة">The teacher</a>
+      <a href="#materials" data-en="Materials" data-ar="موادّ">Materials</a>
+    <a href="#teacher" data-en="The teacher" data-ar="المعلمة">The teacher</a>
       <a href="#hello" data-en="Say hello" data-ar="كلّمني">Say hello</a>
     </nav>
     <div class="field-foot">
@@ -72,6 +74,14 @@
     </div>
   </div>
   <div class="cards" id="cards"></div>
+</section>
+
+<section class="materials" id="materials">
+  <div class="sec-head">
+    <h2 data-en="Materials I made for my own lessons" data-ar="مواد عملتها لدروسي">Materials I made for my own lessons</h2>
+    <p data-en="Decks I teach from. Open one and page through it." data-ar="سلايدات بدرّس منها. افتح واحد واتنقّل فيه.">Decks I teach from. Open one and page through it.</p>
+  </div>
+  <div class="mat-grid" id="mat-grid"></div>
 </section>
 
 <section class="teacher" id="teacher">
@@ -115,6 +125,21 @@
     <div id="sheet-paras"></div>
     <ul class="sheet-facts" id="sheet-facts"></ul>
     <div class="sheet-actions" id="sheet-actions"></div>
+  </div>
+</dialog>
+
+<dialog class="viewer" id="viewer">
+  <div class="viewer-bar">
+    <p class="viewer-title" id="viewer-title"></p>
+    <div class="viewer-tools">
+      <span class="viewer-count" id="viewer-count"></span>
+      <button class="viewer-close" type="button" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div class="viewer-stage">
+    <button class="viewer-nav prev" type="button" aria-label="Previous slide">‹</button>
+    <img id="viewer-img" alt="">
+    <button class="viewer-nav next" type="button" aria-label="Next slide">›</button>
   </div>
 </dialog>
 

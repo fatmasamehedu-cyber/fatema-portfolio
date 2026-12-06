@@ -76,6 +76,48 @@ var EX = {
       media: { img: 'assets/c.webp', alt: 'The teacher character' }
     }
   };
+var MATERIALS = [
+  {id:"letters", group:"arabic", dir:'assets/materials/letters', count:28,
+   title:{en:"Arabic letters, one at a time", ar:"حروف العربي، حرف واحد في كل سلايد"},
+   line:{en:"Twenty-eight slides, one letter each, for children meeting the Arabic alphabet for the first time.", ar:"٢٨ سلايد، كل سلايد حرف، للأطفال اللي بيقابلو الحروف العربية لأول مرة."}},
+  {id:"vowels", group:"arabic", dir:'assets/materials/vowels', count:40,
+   title:{en:"Noor Al-Bayan: the vowels", ar:"نور البيان: الحركات"},
+   line:{en:"Forty slides: the three vowels, then every letter carrying a fathah, with transliteration.", ar:"٤٠ سلايد: الحركات الثلاثة، وبعدين كل حرف بالفتحة مع النطق بالحروف اللاتينية."}},
+  {id:"positions", group:"arabic", dir:'assets/materials/positions', count:42,
+   title:{en:"Letters, in every position", ar:"الحرف في أول الكلمة ووسطها وآخرها"},
+   line:{en:"Forty-two slides: each letter on its own, then at the start, in the middle and at the end of a word.", ar:"٤٢ سلايد: الحرف لوحده، وبعدين في أول الكلمة ووسطها وآخرها."}},
+  {id:"words", group:"arabic", dir:'assets/materials/words', count:16,
+   title:{en:"The Arabic words: noun, verb, particle", ar:"الكلمة: اسم وفعل وحرف"},
+   line:{en:"Sixteen slides on the three kinds of Arabic word, from the Little Learners series.", ar:"١٦ سلايد عن أنواع الكلمة التلاتة، من سلسلة Little Learners."}},
+  {id:"gender", group:"arabic", dir:'assets/materials/gender', count:16,
+   title:{en:"Little Learners: Gender", ar:"المذكر والمؤنث"},
+   line:{en:"Sixteen slides on masculine and feminine: the patterns to notice and the words to learn.", ar:"١٦ سلايد عن المذكر والمؤنث: القواعد اللي نلاحظها والكلمات اللي نتعلمها."}},
+  {id:"demonstratives", group:"arabic", dir:'assets/materials/demonstratives', count:29,
+   title:{en:"Demonstrative nouns", ar:"أسماء الإشارة"},
+   line:{en:"Twenty-nine slides on this, that, these and those, with the Arabic forms on every slide.", ar:"٢٩ سلايد عن أسماء الإشارة: هذا، ذلك، هؤلاء، تلك، والصيغ العربية في كل سلايد."}},
+  {id:"qalqalah", group:"tajweed", dir:'assets/materials/qalqalah', count:14,
+   title:{en:"Qalqalah, the Tajweed rule", ar:"حكم القلقلة"},
+   line:{en:"Fourteen slides: what qalqalah is, its five letters, how it is said, and its three kinds.", ar:"١٤ سلايد: يعني إيه قلقلة، وحروفها الخمسة، وإزاي تتقال، وأنواعها التلاتة."}},
+  {id:"lam", group:"tajweed", dir:'assets/materials/lam', count:14,
+   title:{en:"Lam saakinah, the Tajweed rules", ar:"أحكام لام الساكنة"},
+   line:{en:"Fourteen slides: the four kinds of lam saakinah, their rules, and examples.", ar:"١٤ سلايد: أنواع لام الساكنة الأربعة وأحكامها وأمثلتها."}},
+  {id:"seerah", group:"seerah", dir:'assets/materials/seerah', count:12,
+   title:{en:"Muhammad as a child", ar:"محمد في طفولته"},
+   line:{en:"A Seerah lesson on his childhood: twelve slides, questions and answers.", ar:"درس سيرة عن طفولته: ١٢ سلايد، أسئلة وإجابات."}},
+  {id:"worked", group:"seerah", dir:'assets/materials/worked', count:8,
+   title:{en:"Muhammad worked hard", ar:"محمد اشتغل"},
+   line:{en:"Eight slides: a Seerah lesson on his first work as a shepherd and then as a merchant.", ar:"٨ سلايد: درس سيرة عن أول شغل ليه كراعي وبعدين كتاجر."}},
+  {id:"family", group:"seerah", dir:'assets/materials/family', count:8,
+   title:{en:"The Prophet's family", ar:"أهل النبي"},
+   line:{en:"Eight slides: his family, his first wife, his children, and how he treated them.", ar:"٨ سلايد: أهله، وأول زوجاته، وأولاده، وإزاي كان بيعاملهم."}},
+  {id:"sahabah", group:"seerah", dir:'assets/materials/sahabah', count:10,
+   title:{en:"Sahabah, the companions", ar:"الصحابة"},
+   line:{en:"Ten slides: a question and answer lesson about the companions.", ar:"١٠ سلايد: درس أسئلة وإجابات عن الصحابة."}},
+  {id:"wudoo", group:"seerah", dir:'assets/materials/wudoo', count:15,
+   title:{en:"Little Hearts: Wudoo", ar:"الوضوء خطوة خطوة"},
+   line:{en:"Fifteen slides: a step by step wudoo lesson, with new words and numbered steps.", ar:"١٥ سلايد: درس وضوء خطوة خطوة، بكلمات جديدة وخطوات مرقّمة."}},
+];
+
 (function () {
   var root = document.documentElement;
   var lang = 'en';
@@ -117,6 +159,7 @@ var EX = {
     var lb = document.querySelector('.lang span');
     lb.textContent = lang === 'ar' ? 'English' : 'عربي';
     document.querySelector('.lang').setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
+    renderMaterials();
   }
 
   var soundOn = false, ctx = null;
@@ -198,6 +241,98 @@ var EX = {
   if (document.readyState === 'complete') setTimeout(done, 380);
   else window.addEventListener('load', function () { setTimeout(done, 380); });
   setTimeout(done, 2600);
+
+    var GROUP_ORDER = ['arabic', 'tajweed', 'seerah'];
+  var GROUP_LABEL = {
+    arabic: { en: 'Arabic', ar: 'العربية' },
+    tajweed: { en: 'Tajweed', ar: 'التجويد' },
+    seerah: { en: 'Seerah', ar: 'السيرة' }
+  };
+  var matGrid = document.getElementById('mat-grid');
+  function deckCount(n) { return lang === 'ar' ? n + ' ملفات' : n + (n === 1 ? ' deck' : ' decks'); }
+  function renderMaterials() {
+    if (!matGrid) return;
+    matGrid.innerHTML = '';
+    GROUP_ORDER.forEach(function (g) {
+      var decks = MATERIALS.filter(function (m) { return m.group === g; });
+      if (!decks.length) return;
+      var wrap = document.createElement('div');
+      wrap.className = 'mat-group';
+      var head = document.createElement('div');
+      head.className = 'mat-group-head';
+      var h = document.createElement('h3');
+      h.className = 'mat-group-title';
+      h.textContent = GROUP_LABEL[g][lang] || GROUP_LABEL[g].en;
+      var cnt = document.createElement('span');
+      cnt.className = 'mat-group-count';
+      cnt.textContent = deckCount(decks.length);
+      head.appendChild(h);
+      head.appendChild(cnt);
+      wrap.appendChild(head);
+      var grid = document.createElement('div');
+      grid.className = 'mat-cards';
+      decks.forEach(function (m) {
+        var idx = MATERIALS.indexOf(m);
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mat';
+        b.dataset.mat = idx;
+        b.innerHTML = '<span class="mat-thumb"><img alt="" loading="lazy"><span class="mat-play"></span></span>' +
+                      '<span class="mat-body"><span class="mat-title"></span><span class="mat-line"></span><span class="mat-meta"></span></span>';
+        var img = b.querySelector('img');
+        img.src = m.dir + '/cover.webp';
+        img.alt = t(m.title);
+        b.querySelector('.mat-play').textContent = lang === 'ar' ? 'افتح' : 'Open';
+        b.querySelector('.mat-title').textContent = t(m.title);
+        b.querySelector('.mat-line').textContent = t(m.line);
+        b.querySelector('.mat-meta').textContent = m.count + (lang === 'ar' ? ' سلايد' : ' slides');
+        grid.appendChild(b);
+      });
+      wrap.appendChild(grid);
+      matGrid.appendChild(wrap);
+    });
+  }
+
+  var viewer = document.getElementById('viewer');
+  var vimg = document.getElementById('viewer-img');
+  var vtitle = document.getElementById('viewer-title');
+  var vcount = document.getElementById('viewer-count');
+  var vIndex = 0, vDeck = null;
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function showSlide() {
+    if (!vDeck) return;
+    var n = vIndex + 1;
+    vimg.src = vDeck.dir + '/' + pad2(n) + '.webp';
+    vimg.alt = t(vDeck.title) + (lang === 'ar' ? ' — سلايد ' : ' — slide ') + n;
+    vcount.textContent = n + ' / ' + vDeck.count;
+  }
+  function openDeck(i) {
+    vDeck = MATERIALS[i];
+    if (!vDeck) return;
+    vIndex = 0;
+    vtitle.textContent = t(vDeck.title);
+    showSlide();
+    if (viewer.showModal) { try { viewer.showModal(); } catch (e) { viewer.setAttribute('open', ''); } }
+    else viewer.setAttribute('open', '');
+  }
+  function step(d) { if (!vDeck) return; vIndex = (vIndex + d + vDeck.count) % vDeck.count; showSlide(); }
+  function closeViewer() { if (viewer.close) viewer.close(); else viewer.removeAttribute('open'); }
+  if (matGrid) {
+    matGrid.addEventListener('click', function (e) {
+      var b = e.target.closest('.mat');
+      if (b) openDeck(+b.dataset.mat);
+    });
+    document.querySelector('.viewer-close').addEventListener('click', closeViewer);
+    document.querySelector('.viewer-nav.prev').addEventListener('click', function () { step(-1); });
+    document.querySelector('.viewer-nav.next').addEventListener('click', function () { step(1); });
+    viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
+    document.addEventListener('keydown', function (e) {
+      if (!viewer.open) return;
+      if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'Escape') closeViewer();
+    });
+  }
 
   paint();
 })();
