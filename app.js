@@ -4,11 +4,11 @@ var EX = {
       kicker: { en: 'Video series', ar: 'سلسلة فيديو' },
       title: { en: 'Nuwairat Tales', ar: 'حكايات نُوَيْرات' },
       paras: [
-        { en: 'Thirty-eight hadith stories, animated one by one. Each episode does the same three things in the same order: the hadith itself, then who narrated it, then the story that carries it.', ar: 'تمانية وتلاتين حكاية حديث، متحركة واحدة واحدة. كل حلقة بتعمل نفس التلاتة بنفس الترتيب: الحديث نفسه، بعدين راويه، بعدين الحكاية اللي بتوصّله.' },
+        { en: 'Seventy-eight hadith stories, animated one by one. Each episode does the same three things in the same order: the hadith itself, then who narrated it, then the story that carries it.', ar: 'تمانية وسبعين حكاية حديث، متحركة واحدة واحدة. كل حلقة بتعمل نفس التلاتة بنفس الترتيب: الحديث نفسه، بعدين راويه، بعدين الحكاية اللي بتوصّله.' },
         { en: 'The teacher character opens and closes each one. The story in the middle is drawn, not performed, so a child who cannot read Arabic yet can still follow it.', ar: 'الشخصية بتفتح وتقفل كل حلقة. الحكاية في النص مرسومة، مش متعمولة بتمثيل، عشان الطفل اللي لسه مايعرفش يقرأ عربي يقدر يتابع.' }
       ],
       facts: [
-        { en: '38 episodes, released as they are finished', ar: '٣٨ حلقة، بتنزل أول ما تخلص' },
+        { en: '78 episodes, released as they are finished', ar: '٧٨ حلقة، بتنزل أول ما تخلص' },
         { en: 'Hadith text never altered, always fully vocalised', ar: 'نص الحديث مايتغيّرش، ودايمًا مشكول' },
         { en: 'Posted on LinkedIn as each one lands', ar: 'بتنشر على لينكدإن مع كل حلقة' }
       ],
@@ -98,9 +98,6 @@ var MATERIALS = [
   {id:"words", group:"arabic", dir:'assets/materials/words', count:16,
    title:{en:"The Arabic words: noun, verb, particle", ar:"الكلمة: اسم وفعل وحرف"},
    line:{en:"Sixteen slides on the three kinds of Arabic word, from the Little Learners series.", ar:"١٦ سلايد عن أنواع الكلمة التلاتة، من سلسلة Little Learners."}},
-  {id:"gender", group:"arabic", dir:'assets/materials/gender', count:16,
-   title:{en:"Little Learners: Gender", ar:"المذكر والمؤنث"},
-   line:{en:"Sixteen slides on masculine and feminine: the patterns to notice and the words to learn.", ar:"١٦ سلايد عن المذكر والمؤنث: القواعد اللي نلاحظها والكلمات اللي نتعلمها."}},
   {id:"demonstratives", group:"arabic", dir:'assets/materials/demonstratives', count:29,
    title:{en:"Demonstrative nouns", ar:"أسماء الإشارة"},
    line:{en:"Twenty-nine slides on this, that, these and those, with the Arabic forms on every slide.", ar:"٢٩ سلايد عن أسماء الإشارة: هذا، ذلك، هؤلاء، تلك، والصيغ العربية في كل سلايد."}},
@@ -131,6 +128,9 @@ var MATERIALS = [
   {id:"noon", group:"tajweed", dir:'assets/materials/noon', count:16,
    title:{en:"Noon saakin and tanween", ar:"أحكام النون الساكنة والتنوين"},
    line:{en:"Sixteen slides: izhaar, idghaam, iqlaab and ikhfaa, the letters of each, and how each one is said.", ar:"١٦ سلايد: الإظهار والإدغام والإقلاب والإخفاء، وحروف كل حكم، وإزاي يتنطق."}},
+  {id:"sections", group:"tajweed", dir:'assets/materials/sections', count:12,
+   title:{en:"Sections of letters", ar:"أقسام الحروف"},
+   line:{en:"Twelve slides: the heavy letters and the light ones, and how each is said.", ar:"١٢ سلايد: الحروف المفخّمة والحروف المرقّقة، وإزاي يتنطق كل واحد."}},
 ];
 
 (function () {
@@ -266,25 +266,36 @@ var MATERIALS = [
   };
   var matGrid = document.getElementById('mat-grid');
   function deckCount(n) { return lang === 'ar' ? n + ' ملفات' : n + (n === 1 ? ' deck' : ' decks'); }
+  var openGroup = 'arabic';
   function renderMaterials() {
     if (!matGrid) return;
     matGrid.innerHTML = '';
-    GROUP_ORDER.forEach(function (g) {
+    var groups = GROUP_ORDER.filter(function (g) {
+      return MATERIALS.some(function (m) { return m.group === g; });
+    });
+    if (!groups.length) return;
+    if (groups.indexOf(openGroup) < 0) openGroup = groups[0];
+    var tabs = document.createElement('div');
+    tabs.className = 'mat-tabs';
+    tabs.setAttribute('role', 'tablist');
+    var panels = document.createElement('div');
+    panels.className = 'mat-panels';
+    groups.forEach(function (g) {
       var decks = MATERIALS.filter(function (m) { return m.group === g; });
-      if (!decks.length) return;
-      var wrap = document.createElement('div');
-      wrap.className = 'mat-group';
-      var head = document.createElement('div');
-      head.className = 'mat-group-head';
-      var h = document.createElement('h3');
-      h.className = 'mat-group-title';
-      h.textContent = GROUP_LABEL[g][lang] || GROUP_LABEL[g].en;
-      var cnt = document.createElement('span');
-      cnt.className = 'mat-group-count';
-      cnt.textContent = deckCount(decks.length);
-      head.appendChild(h);
-      head.appendChild(cnt);
-      wrap.appendChild(head);
+      var on = g === openGroup;
+      var tb = document.createElement('button');
+      tb.type = 'button';
+      tb.className = 'mat-tab' + (on ? ' on' : '');
+      tb.setAttribute('role', 'tab');
+      tb.setAttribute('aria-selected', on ? 'true' : 'false');
+      tb.dataset.group = g;
+      tb.innerHTML = '<span class="mat-tab-name"></span><span class="mat-tab-count"></span>';
+      tb.querySelector('.mat-tab-name').textContent = GROUP_LABEL[g][lang] || GROUP_LABEL[g].en;
+      tb.querySelector('.mat-tab-count').textContent = decks.length;
+      tabs.appendChild(tb);
+      var panel = document.createElement('div');
+      panel.className = 'mat-panel' + (on ? ' on' : '');
+      panel.dataset.group = g;
       var grid = document.createElement('div');
       grid.className = 'mat-cards';
       decks.forEach(function (m) {
@@ -304,9 +315,11 @@ var MATERIALS = [
         b.querySelector('.mat-meta').textContent = m.count + (lang === 'ar' ? ' سلايد' : ' slides');
         grid.appendChild(b);
       });
-      wrap.appendChild(grid);
-      matGrid.appendChild(wrap);
+      panel.appendChild(grid);
+      panels.appendChild(panel);
     });
+    matGrid.appendChild(tabs);
+    matGrid.appendChild(panels);
   }
 
   var viewer = document.getElementById('viewer');
@@ -335,6 +348,8 @@ var MATERIALS = [
   function closeViewer() { if (viewer.close) viewer.close(); else viewer.removeAttribute('open'); }
   if (matGrid) {
     matGrid.addEventListener('click', function (e) {
+      var tab = e.target.closest('.mat-tab');
+      if (tab) { openGroup = tab.dataset.group; renderMaterials(); return; }
       var b = e.target.closest('.mat');
       if (b) openDeck(+b.dataset.mat);
     });
