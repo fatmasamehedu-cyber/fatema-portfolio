@@ -119,6 +119,34 @@ h1{font-size:clamp(38px,4.4vw,66px);max-width:17ch}
 .viewer-nav.prev{left:16px}
 .viewer-nav.next{right:16px}
 
+/* videos */
+.videos{padding:clamp(56px,7vw,104px) clamp(20px,4vw,64px);border-top:1px solid var(--line)}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,22px)}
+.vid{display:block;width:100%;text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:0;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s}
+.vid:hover,.vid:focus-visible{transform:translateY(-5px);box-shadow:0 24px 44px -34px rgba(123,31,53,.7);border-color:rgba(123,31,53,.4);outline:none}
+.vid-thumb{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:var(--maroon);border-bottom:1px solid var(--line)}
+.vid-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.vid-thumb .vid-big{font-family:var(--serif);font-size:clamp(38px,5vw,58px);line-height:1;color:var(--paper);opacity:.92}
+.vid-play{position:absolute;right:14px;bottom:14px;background:var(--paper);color:var(--maroon);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:8px 13px;border-radius:2px}
+.vid-body{display:grid;gap:8px;padding:18px 22px 22px}
+.vid-cap{font-family:var(--serif);font-weight:700;font-size:22px;line-height:1.1;letter-spacing:.02em}
+.vid-note{font-size:14px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:10px}
+.vid-count{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-left:auto}
+.is-off{display:none!important}
+
+/* video player */
+.player{border:0;padding:0;margin:0;inset:0;width:100%;max-width:100%;height:100%;max-height:100%;background:#14100E;color:var(--paper)}
+.player::backdrop{background:rgba(20,16,14,.92)}
+.player-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 22px;border-bottom:1px solid rgba(251,244,231,.16)}
+.player-title{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(251,244,231,.82)}
+.player-tools{display:flex;align-items:center;gap:14px}
+.player-nav{width:34px;height:34px;border-radius:50%;border:1px solid rgba(251,244,231,.32);background:transparent;color:var(--paper);font-size:18px;line-height:1;display:grid;place-items:center}
+.player-nav:hover{border-color:var(--paper);background:rgba(251,244,231,.1)}
+.player-close{border:0;background:transparent;color:var(--paper);font-size:26px;line-height:1;padding:0 4px}
+.player-stage{position:relative;height:calc(100% - 57px);display:grid;place-items:center;padding:18px 24px}
+.player-stage video,.player-stage iframe{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;background:#000;border:0}
+.player-stage .player-empty{color:rgba(251,244,231,.7);font-size:13px;text-align:center;max-width:40ch}
+
 /* teacher */
 .teacher{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(26px,5vw,72px);align-items:center;padding:clamp(56px,7vw,110px) clamp(20px,4vw,64px);background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .photo-frame{background:var(--maroon);border-radius:2px;padding:34px 34px 0;overflow:hidden;display:flex;justify-content:center}
@@ -170,11 +198,14 @@ html[dir="rtl"] .bar{left:auto;right:0}
 html[dir="rtl"] .char{margin-right:0;margin-left:-46px}
 html[dir="rtl"] .path li{padding:16px 40px 16px 0}
 html[dir="rtl"] .path li::before{left:auto;right:0}
+html[dir="rtl"] .vid-count{margin-left:0;margin-right:auto;letter-spacing:0}
+html[dir="rtl"] .vid-play,html[dir="rtl"] .mat-play{right:auto;left:14px}
 
 /* mobile */
 @media (max-width:900px){
   .top{padding:16px 20px;flex-wrap:wrap;gap:10px 14px}
-  .nav{order:3;width:100%;gap:20px;font-size:11px;letter-spacing:.14em;justify-content:flex-start}
+  .nav{order:3;width:100%;gap:12px;font-size:10px;letter-spacing:.08em;justify-content:flex-start}
+  .nav a{white-space:nowrap}
   .hero{grid-template-columns:1fr;min-height:0}
   .field{padding:22px 20px 0;min-height:210px;order:2}
   .nav-field{display:none}
@@ -193,6 +224,11 @@ html[dir="rtl"] .path li::before{left:auto;right:0}
   .tags span{font-size:10px;padding:6px 11px}
   .work{padding:44px 20px 56px}
   .materials{padding:44px 20px 56px}
+  .videos{padding:44px 20px 56px}
+  .vid-grid{grid-template-columns:1fr}
+  .vid-body{padding:16px 18px 18px}
+  .player-bar{padding:12px 16px}
+  .player-stage{height:calc(100% - 53px);padding:10px 8px}
   .mat-cards{grid-template-columns:1fr}
   .mat-group-head{margin-bottom:14px}
   .mat-body{padding:16px 18px 18px}

@@ -76,6 +76,15 @@ var EX = {
       media: { img: 'assets/c.webp', alt: 'The teacher character' }
     }
   };
+  // Videos go here, numbered, in the order they were made. Only a video whose
+  // hadith has been reviewed and cleared is added. Nothing else is listed, and
+  // the section, its nav link and its count stay hidden until the first one is
+  // cleared. The count on the page is VIDEOS.length, never a typed number.
+  //   { n: 1, poster: 'assets/videos/01.webp', src: 'assets/videos/01.mp4',
+  //     note: { en: '', ar: '' } }        // caption is the number; note is separate
+  //   { n: 1, youtube: 'VIDEO_ID', note: { en: '', ar: '' } }
+var VIDEOS = [];
+
 var MATERIALS = [
   {id:"letters", group:"arabic", dir:'assets/materials/letters', count:28,
    title:{en:"Arabic letters, one at a time", ar:"حروف العربي، حرف واحد في كل سلايد"},
@@ -116,6 +125,12 @@ var MATERIALS = [
   {id:"wudoo", group:"seerah", dir:'assets/materials/wudoo', count:15,
    title:{en:"Little Hearts: Wudoo", ar:"الوضوء خطوة خطوة"},
    line:{en:"Fifteen slides: a step by step wudoo lesson, with new words and numbered steps.", ar:"١٥ سلايد: درس وضوء خطوة خطوة، بكلمات جديدة وخطوات مرقّمة."}},
+  {id:"hamzah", group:"tajweed", dir:'assets/materials/hamzah', count:6,
+   title:{en:"The connecting hamzah", ar:"همزة الوصل"},
+   line:{en:"Six slides on the hamzah that opens a word: where it comes, and when it is said and when it is dropped.", ar:"٦ سلايد عن همزة الوصل: مكانها، وإمتى تتقال وإمتى تسقط."}},
+  {id:"noon", group:"tajweed", dir:'assets/materials/noon', count:16,
+   title:{en:"Noon saakin and tanween", ar:"أحكام النون الساكنة والتنوين"},
+   line:{en:"Sixteen slides: izhaar, idghaam, iqlaab and ikhfaa, the letters of each, and how each one is said.", ar:"١٦ سلايد: الإظهار والإدغام والإقلاب والإخفاء، وحروف كل حكم، وإزاي يتنطق."}},
 ];
 
 (function () {
@@ -160,6 +175,7 @@ var MATERIALS = [
     lb.textContent = lang === 'ar' ? 'English' : 'عربي';
     document.querySelector('.lang').setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
     renderMaterials();
+    renderVideos();
   }
 
   var soundOn = false, ctx = null;
@@ -331,6 +347,133 @@ var MATERIALS = [
       if (e.key === 'ArrowRight') step(1);
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'Escape') closeViewer();
+    });
+  }
+
+  var vidGrid = document.getElementById('vid-grid');
+  var vidSection = document.getElementById('videos');
+  var vidCountEl = document.getElementById('vid-count');
+  function arDigits(s) { return String(s).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function orderedVideos() {
+    return VIDEOS.slice().sort(function (a, b) { return a.n - b.n; });
+  }
+  function videoCountLabel(n) {
+    if (lang === 'ar') {
+      if (n === 1) return 'فيديو واحد';
+      if (n === 2) return 'فيديوهان';
+      if (n <= 10) return arDigits(n) + ' فيديوهات';
+      return arDigits(n) + ' فيديو';
+    }
+    return n + (n === 1 ? ' video' : ' videos');
+  }
+  function renderVideos() {
+    if (!vidGrid) return;
+    var list = orderedVideos();
+    var on = list.length > 0;
+    if (vidSection) vidSection.classList.toggle('is-off', !on);
+    document.querySelectorAll('.vid-link').forEach(function (a) { a.classList.toggle('is-off', !on); });
+    vidGrid.innerHTML = '';
+    if (vidCountEl) vidCountEl.textContent = on ? videoCountLabel(list.length) : '';
+    if (!on) return;
+    list.forEach(function (v, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'vid';
+      b.dataset.vid = i;
+      b.innerHTML = '<span class="vid-thumb"></span><span class="vid-body"><span class="vid-cap"></span></span>';
+      var th = b.querySelector('.vid-thumb');
+      if (v.poster) {
+        var im = document.createElement('img');
+        im.src = v.poster;
+        im.alt = '';
+        im.loading = 'lazy';
+        th.appendChild(im);
+      } else {
+        var big = document.createElement('span');
+        big.className = 'vid-big';
+        big.textContent = pad2(v.n);
+        th.appendChild(big);
+      }
+      var pl = document.createElement('span');
+      pl.className = 'vid-play';
+      pl.textContent = lang === 'ar' ? 'اتفرج' : 'Watch';
+      th.appendChild(pl);
+      b.querySelector('.vid-cap').textContent = pad2(v.n);
+      var note = v.note && (v.note[lang] || v.note.en);
+      if (note) {
+        var nt = document.createElement('span');
+        nt.className = 'vid-note';
+        nt.textContent = note;
+        b.querySelector('.vid-body').appendChild(nt);
+      }
+      vidGrid.appendChild(b);
+    });
+  }
+
+  var player = document.getElementById('player');
+  var pStage = document.getElementById('player-stage');
+  var pTitle = document.getElementById('player-title');
+  var pList = [], pIndex = 0;
+  function loadVideo() {
+    var v = pList[pIndex];
+    if (!v || !pStage) return;
+    pStage.innerHTML = '';
+    if (pTitle) pTitle.textContent = (lang === 'ar' ? 'فيديو ' : 'Video ') + pad2(v.n);
+    if (v.youtube) {
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + v.youtube + '?rel=0';
+      f.title = 'Video ' + pad2(v.n);
+      f.allow = 'accelerometer; clipboard-write; encrypted-media; picture-in-picture; fullscreen';
+      f.setAttribute('allowfullscreen', '');
+      pStage.appendChild(f);
+    } else if (v.src) {
+      var el = document.createElement('video');
+      el.src = v.src;
+      el.controls = true;
+      el.autoplay = true;
+      el.playsInline = true;
+      el.setAttribute('playsinline', '');
+      if (v.poster) el.poster = v.poster;
+      pStage.appendChild(el);
+    } else {
+      var p = document.createElement('p');
+      p.className = 'player-empty';
+      p.textContent = lang === 'ar' ? 'الفيديو لسه ما اتحمّلش.' : 'This video has not been added yet.';
+      pStage.appendChild(p);
+    }
+  }
+  function openVideo(i) {
+    pList = orderedVideos();
+    if (!pList.length) return;
+    pIndex = Math.max(0, Math.min(i, pList.length - 1));
+    loadVideo();
+    if (player.showModal) { try { player.showModal(); } catch (e) { player.setAttribute('open', ''); } }
+    else player.setAttribute('open', '');
+  }
+  function closePlayer() {
+    if (!player) return;
+    if (player.close) player.close(); else player.removeAttribute('open');
+    if (pStage) pStage.innerHTML = '';
+  }
+  function stepVideo(d) {
+    if (!pList.length) return;
+    pIndex = (pIndex + d + pList.length) % pList.length;
+    loadVideo();
+  }
+  if (vidGrid) {
+    vidGrid.addEventListener('click', function (e) {
+      var b = e.target.closest('.vid');
+      if (b) openVideo(+b.dataset.vid);
+    });
+    document.querySelector('.player-close').addEventListener('click', closePlayer);
+    document.querySelector('.player-nav.prev').addEventListener('click', function () { stepVideo(-1); });
+    document.querySelector('.player-nav.next').addEventListener('click', function () { stepVideo(1); });
+    player.addEventListener('click', function (e) { if (e.target === player) closePlayer(); });
+    document.addEventListener('keydown', function (e) {
+      if (!player.open) return;
+      if (e.key === 'ArrowRight') stepVideo(1);
+      else if (e.key === 'ArrowLeft') stepVideo(-1);
+      else if (e.key === 'Escape') closePlayer();
     });
   }
 

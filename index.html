@@ -18,6 +18,7 @@
   <nav class="nav">
     <a href="#work" data-en="Work" data-ar="الشغل">Work</a>
     <a href="#materials" data-en="Materials" data-ar="موادّ">Materials</a>
+    <a class="vid-link is-off" href="#videos" data-en="Videos" data-ar="فيديوهات">Videos</a>
     <a href="#teacher" data-en="The teacher" data-ar="المعلمة">The teacher</a>
     <a href="#hello" data-en="Say hello" data-ar="كلّمني">Say hello</a>
   </nav>
@@ -34,6 +35,7 @@
     <nav class="nav nav-field">
       <a href="#work" data-en="Work" data-ar="الشغل">Work</a>
       <a href="#materials" data-en="Materials" data-ar="موادّ">Materials</a>
+      <a class="vid-link is-off" href="#videos" data-en="Videos" data-ar="فيديوهات">Videos</a>
     <a href="#teacher" data-en="The teacher" data-ar="المعلمة">The teacher</a>
       <a href="#hello" data-en="Say hello" data-ar="كلّمني">Say hello</a>
     </nav>
@@ -82,6 +84,15 @@
     <p data-en="Decks I teach from. Open one and page through it." data-ar="سلايدات بدرّس منها. افتح واحد واتنقّل فيه.">Decks I teach from. Open one and page through it.</p>
   </div>
   <div class="mat-grid" id="mat-grid"></div>
+</section>
+
+<section class="videos is-off" id="videos">
+  <div class="sec-head">
+    <h2 data-en="Videos, in the order I made them" data-ar="الفيديوهات، بالترتيب اللي عملتها بيه">Videos, in the order I made them</h2>
+    <p data-en="Numbered lessons. One after another, the way they were taught." data-ar="دروس مرقّمة، واحدة ورا التانية، بنفس ترتيب تدريسها.">Numbered lessons. One after another, the way they were taught.</p>
+    <p class="vid-count" id="vid-count"></p>
+  </div>
+  <div class="vid-grid" id="vid-grid"></div>
 </section>
 
 <section class="teacher" id="teacher">
@@ -141,6 +152,18 @@
     <img id="viewer-img" alt="">
     <button class="viewer-nav next" type="button" aria-label="Next slide">›</button>
   </div>
+</dialog>
+
+<dialog class="player" id="player">
+  <div class="player-bar">
+    <p class="player-title" id="player-title"></p>
+    <div class="player-tools">
+      <button class="player-nav prev" type="button" aria-label="Previous video">‹</button>
+      <button class="player-nav next" type="button" aria-label="Next video">›</button>
+      <button class="player-close" type="button" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div class="player-stage" id="player-stage"></div>
 </dialog>
 
 <script src="app.js"></script>
