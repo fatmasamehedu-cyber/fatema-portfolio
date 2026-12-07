@@ -277,3 +277,8 @@ html[dir="rtl"] .vid-play,html[dir="rtl"] .mat-play{right:auto;left:14px}
 .certbox img{max-width:min(92vw,1400px);max-height:86vh;width:auto;height:auto;display:block;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .certbox-close{position:fixed;top:14px;inset-inline-end:16px;font-size:28px;line-height:1;background:rgba(255,255,255,.92);border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;z-index:2}
 .certbox::backdrop{background:rgba(20,14,10,.82)}
+
+/* certificate captions: title and the hours/date line always sit on the same side */
+.cert-cap{text-align:start}
+html[dir="rtl"] .cert-cap,html[dir="rtl"] .cert-cap b,html[dir="rtl"] .cert-cap span{text-align:right}
+html[dir="ltr"] .cert-cap,html[dir="ltr"] .cert-cap b,html[dir="ltr"] .cert-cap span{text-align:left}
