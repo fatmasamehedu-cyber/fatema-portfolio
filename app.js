@@ -4,11 +4,11 @@ var EX = {
       kicker: { en: 'Video series', ar: 'سلسلة فيديو' },
       title: { en: 'Nuwairat Tales', ar: 'حكايات نُوَيْرات' },
       paras: [
-        { en: 'Seventy-eight hadith stories, animated one by one. Each episode does the same three things in the same order: the hadith itself, then who narrated it, then the story that carries it.', ar: 'تمانية وسبعين حكاية حديث، متحركة واحدة واحدة. كل حلقة بتعمل نفس التلاتة بنفس الترتيب: الحديث نفسه، بعدين راويه، بعدين الحكاية اللي بتوصّله.' },
+        { en: 'Eighty hadith stories, animated one by one. Each episode does the same three things in the same order: the hadith itself, then who narrated it, then the story that carries it.', ar: 'تمانين حكاية حديث، متحركة واحدة واحدة. كل حلقة بتعمل نفس التلاتة بنفس الترتيب: الحديث نفسه، بعدين راويه، بعدين الحكاية اللي بتوصّله.' },
         { en: 'The teacher character opens and closes each one. The story in the middle is drawn, not performed, so a child who cannot read Arabic yet can still follow it.', ar: 'الشخصية بتفتح وتقفل كل حلقة. الحكاية في النص مرسومة، مش متعمولة بتمثيل، عشان الطفل اللي لسه مايعرفش يقرأ عربي يقدر يتابع.' }
       ],
       facts: [
-        { en: '78 episodes, released as they are finished', ar: '٧٨ حلقة، بتنزل أول ما تخلص' },
+        { en: '80 episodes, released as they are finished', ar: '٨٠ حلقة، بتنزل أول ما تخلص' },
         { en: 'Hadith text never altered, always fully vocalised', ar: 'نص الحديث مايتغيّرش، ودايمًا مشكول' },
         { en: 'Posted on LinkedIn as each one lands', ar: 'بتنشر على لينكدإن مع كل حلقة' }
       ],
