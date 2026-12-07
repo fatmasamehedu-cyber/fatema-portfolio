@@ -272,7 +272,8 @@ html[dir="rtl"] .vid-play,html[dir="rtl"] .mat-play{right:auto;left:14px}
 .cert-cap b{font-weight:600;font-size:.9rem}
 .cert-cap span{opacity:.65}
 .certs-sum{max-width:62ch;line-height:1.7;opacity:.8}
-.certbox{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh}
-.certbox img{max-width:94vw;max-height:88vh;display:block;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.certbox{padding:0;border:0;background:transparent;max-width:none;max-height:none}
+.certbox[open]{display:grid;place-items:center;inset:0;width:100vw;height:100vh;margin:0}
+.certbox img{max-width:92vw;max-height:86vh;width:auto;height:auto;display:block;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .certbox-close{position:fixed;top:14px;inset-inline-end:16px;font-size:28px;line-height:1;background:rgba(255,255,255,.92);border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;z-index:2}
 .certbox::backdrop{background:rgba(20,14,10,.82)}
