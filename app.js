@@ -167,6 +167,9 @@ var MATERIALS = [
       b.querySelector('.card-line').textContent = cut;
       b.querySelector('.card-tag').textContent = t(it.kicker);
     });
+    document.querySelectorAll('[data-alt-en][data-alt-ar]').forEach(function (el) {
+      el.setAttribute('alt', el.getAttribute('data-alt-' + lang) || el.getAttribute('alt'));
+    });
     document.querySelectorAll('[data-en][data-ar]').forEach(function (el) {
       if (el.children.length) return;
       el.textContent = el.getAttribute('data-' + lang) || el.textContent;
