@@ -4,11 +4,11 @@ var EX = {
       kicker: { en: 'Video series', ar: 'سلسلة فيديو' },
       title: { en: 'Nuwairat Tales', ar: 'حكايات نُوَيْرات' },
       paras: [
-        { en: 'Seventy-eight hadith stories, animated one by one. Each episode does the same three things in the same order: the hadith itself, then who narrated it, then the story that carries it.', ar: 'ثمانون حكاية حديث، متحركة واحدة واحدة. كل حلقة تفعل الشيء نفسه بالترتيب نفسه: الحديث نفسه، ثم راويه، ثم الحكاية التي تحمله.' },
+        { en: 'Eighty hadith stories, animated one by one. Each episode does the same three things in the same order: the hadith itself, then who narrated it, then the story that carries it.', ar: 'ثمانون حكاية حديث، متحركة واحدة واحدة. كل حلقة تفعل الشيء نفسه بالترتيب نفسه: الحديث نفسه، ثم راويه، ثم الحكاية التي تحمله.' },
         { en: 'The teacher character opens and closes each one. The story in the middle is drawn, not performed, so a child who cannot read Arabic yet can still follow it.', ar: 'الشخصية تفتح كل حلقة وتغلقها. والحكاية في الوسط مرسومة، لا ممثَّلة، حتى يستطيع الطفل الذي لا يقرأ العربية بعد أن يتابع.' }
       ],
       facts: [
-        { en: '78 episodes, released as they are finished', ar: '٨٠ حلقة، تُنشر واحدة بعد الأخرى فور الانتهاء منها' },
+        { en: '80 episodes, released as they are finished', ar: '٨٠ حلقة، تُنشر واحدة بعد الأخرى فور الانتهاء منها' },
         { en: 'Hadith text never altered, always fully vocalised', ar: 'نص الحديث لا يتغيّر، وهو دائمًا مشكول' },
         { en: 'Posted on LinkedIn as each one lands', ar: 'تُنشر على لينكدإن مع كل حلقة' }
       ],
@@ -205,7 +205,9 @@ var MATERIALS = [
   });
 
   var views = document.querySelector('.views');
+  var VIEWS = ['grid', 'list', 'index'];
   function setView(v) {
+    if (VIEWS.indexOf(v) === -1) v = 'grid';
     cardsEl.classList.remove('view-list', 'view-index');
     if (v !== 'grid') cardsEl.classList.add('view-' + v);
     views.querySelectorAll('.view-btn').forEach(function (b) { b.classList.toggle('on', b.dataset.view === v); });
