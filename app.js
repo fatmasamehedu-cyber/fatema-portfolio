@@ -111,7 +111,7 @@ var MATERIALS = [
    title:{en:"Muhammad as a child", ar:"محمد في طفولته"},
    line:{en:"A Seerah lesson on his childhood: twelve slides, questions and answers.", ar:"درس سيرة عن طفولته: ١٢ شريحة، أسئلة وإجابات."}},
   {id:"worked", group:"seerah", dir:'assets/materials/worked', count:8,
-   title:{en:"Muhammad worked hard", ar:"محمد يعمل"},
+   title:{en:"Muhammad worked hard", ar:"محمد عمل بجدّ"},
    line:{en:"Eight slides: a Seerah lesson on his first work as a shepherd and then as a merchant.", ar:"٨ شرائح: درس سيرة عن أول عمل له كراعٍ ثم كتاجر."}},
   {id:"family", group:"seerah", dir:'assets/materials/family', count:8,
    title:{en:"The Prophet's family", ar:"أهل النبي"},
