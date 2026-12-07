@@ -12,6 +12,7 @@ var EX = {
         { en: 'Hadith text never altered, always fully vocalised', ar: 'نص الحديث لا يتغيّر، وهو دائمًا مشكول' },
         { en: 'Posted on LinkedIn as each one lands', ar: 'تُنشر على لينكدإن مع كل حلقة' }
       ],
+      link: { href: 'https://fatmasamehedu-cyber.github.io/nuwairat/stories/', label: { en: 'Watch the stories ↗', ar: 'شاهد الحكايات ↗' } },
       motif: 'stories'
     },
     books: {
