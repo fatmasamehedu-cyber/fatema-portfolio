@@ -273,7 +273,7 @@ html[dir="rtl"] .vid-play,html[dir="rtl"] .mat-play{right:auto;left:14px}
 .cert-cap span{opacity:.65}
 .certs-sum{max-width:62ch;line-height:1.7;opacity:.8}
 .certbox{padding:0;border:0;background:transparent;max-width:none;max-height:none}
-.certbox[open]{display:grid;place-items:center;inset:0;width:100vw;height:100vh;margin:0}
-.certbox img{max-width:92vw;max-height:86vh;width:auto;height:auto;display:block;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.certbox[open]{display:flex;align-items:center;justify-content:center;inset:0;width:100vw;height:100vh;max-width:100vw;max-height:100vh;margin:0}
+.certbox img{max-width:min(92vw,1400px);max-height:86vh;width:auto;height:auto;display:block;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .certbox-close{position:fixed;top:14px;inset-inline-end:16px;font-size:28px;line-height:1;background:rgba(255,255,255,.92);border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;z-index:2}
 .certbox::backdrop{background:rgba(20,14,10,.82)}
