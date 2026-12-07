@@ -27,6 +27,7 @@ var EX = {
         { en: 'One book per story', ar: 'كتاب لكل حكاية' },
         { en: 'Published under the name Fatema Sameh', ar: 'تُنشر باسم فاطمة سامح' }
       ],
+      link: { href: 'https://www.kobo.com/us/en/ebook/the-little-seed-7', label: { en: 'Read it on Kobo ↗', ar: 'اقرأه على كوبو ↗' } },
       motif: 'books'
     },
     site: {

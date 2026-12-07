@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fatmasamehedu-cyber.github.io/fatema-portfolio/sitemap.xml
