@@ -202,8 +202,6 @@ html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .card-t
 html[dir="rtl"] .eyebrow,html[dir="rtl"] .card-tag,html[dir="rtl"] .path .k,html[dir="rtl"] .tags span,html[dir="rtl"] .btn,html[dir="rtl"] .cta,html[dir="rtl"] .view-btn{letter-spacing:0;text-transform:none;font-size:12.5px}
 html[dir="rtl"] .views{margin-left:0;margin-right:auto}
 html[dir="rtl"] .card::after{right:auto;left:24px}
-html[dir="rtl"] .card{text-align:right}
-html[dir="rtl"] .cards.view-list .card{padding-left:44px}
 html[dir="rtl"] .bar{left:auto;right:0}
 html[dir="rtl"] .char{margin-right:0;margin-left:-46px}
 html[dir="rtl"] .path li{padding:16px 40px 16px 0}

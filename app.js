@@ -4,13 +4,13 @@ var EX = {
       kicker: { en: 'Video series', ar: 'سلسلة فيديو' },
       title: { en: 'Nuwairat Tales', ar: 'حكايات نُوَيْرات' },
       paras: [
-        { en: 'Eighty hadith stories, animated one by one. Each episode does the same three things in the same order: the hadith itself, then who narrated it, then the story that carries it.', ar: 'ثمانون حكاية حديث، متحركة واحدة واحدة. كل حلقة تفعل الشيء نفسه بالترتيب نفسه: الحديث نفسه، ثم راويه، ثم الحكاية التي تحمله.' },
-        { en: 'The teacher character opens and closes each one. The story in the middle is drawn, not performed, so a child who cannot read Arabic yet can still follow it.', ar: 'الشخصية تفتح كل حلقة وتغلقها. والحكاية في الوسط مرسومة، لا ممثَّلة، حتى يستطيع الطفل الذي لا يقرأ العربية بعد أن يتابع.' }
+        { en: 'Seventy-eight hadith stories, animated one by one. Each episode does the same three things in the same order: the hadith itself, then who narrated it, then the story that carries it.', ar: 'تمانية وسبعين حكاية حديث، متحركة واحدة واحدة. كل حلقة بتعمل نفس التلاتة بنفس الترتيب: الحديث نفسه، بعدين راويه، بعدين الحكاية اللي بتوصّله.' },
+        { en: 'The teacher character opens and closes each one. The story in the middle is drawn, not performed, so a child who cannot read Arabic yet can still follow it.', ar: 'الشخصية بتفتح وتقفل كل حلقة. الحكاية في النص مرسومة، مش متعمولة بتمثيل، عشان الطفل اللي لسه مايعرفش يقرأ عربي يقدر يتابع.' }
       ],
       facts: [
-        { en: '80 episodes, released as they are finished', ar: '٨٠ حلقة، تُنشر واحدة بعد الأخرى فور الانتهاء منها' },
-        { en: 'Hadith text never altered, always fully vocalised', ar: 'نص الحديث لا يتغيّر، وهو دائمًا مشكول' },
-        { en: 'Posted on LinkedIn as each one lands', ar: 'تُنشر على لينكدإن مع كل حلقة' }
+        { en: '78 episodes, released as they are finished', ar: '٧٨ حلقة، بتنزل أول ما تخلص' },
+        { en: 'Hadith text never altered, always fully vocalised', ar: 'نص الحديث مايتغيّرش، ودايمًا مشكول' },
+        { en: 'Posted on LinkedIn as each one lands', ar: 'بتنشر على لينكدإن مع كل حلقة' }
       ],
       motif: 'stories'
     },
@@ -19,28 +19,28 @@ var EX = {
       kicker: { en: 'Books', ar: 'كتب' },
       title: { en: 'Picture books', ar: 'كتب مصوّرة' },
       paras: [
-        { en: 'The same stories, rebuilt as English picture books for young readers. Short sentences, one idea per spread, and the story does the work.', ar: 'الحكايات نفسها، أُعيدت كتبًا مصوّرة بالإنجليزية للصغار. جمل قصيرة، وفكرة واحدة في كل صفحة، والحكاية هي التي تحمل الكتاب.' },
-        { en: 'The teacher character stays out of the books. On the cover and inside, it is the story alone.', ar: 'الشخصية ليست في الكتب، لا على الغلاف ولا في الداخل؛ الحكاية وحدها.' }
+        { en: 'The same stories, rebuilt as English picture books for young readers. Short sentences, one idea per spread, and the story does the work.', ar: 'نفس الحكايات، متعمولة من جديد كتب مصوّرة إنجليزي للصغيرين. جمل قصيرة، فكرة واحدة في كل صفحة، والحكاية هي اللي شايلة الكتاب.' },
+        { en: 'The teacher character stays out of the books. On the cover and inside, it is the story alone.', ar: 'الشخصية مش موجودة في الكتب. لا على الغلاف ولا جوه، الحكاية لوحدها.' }
       ],
       facts: [
-        { en: 'English, for children reading with an adult', ar: 'بالإنجليزية، لطفل يقرأ مع شخص كبير' },
+        { en: 'English, for children reading with an adult', ar: 'إنجليزي، لطفل بيقرأ مع حد كبير' },
         { en: 'One book per story', ar: 'كتاب لكل حكاية' },
-        { en: 'Published under the name Fatema Sameh', ar: 'تُنشر باسم فاطمة سامح' }
+        { en: 'Published under the name Fatema Sameh', ar: 'بتنشر باسم فاطمة سامح' }
       ],
       motif: 'books'
     },
     site: {
       num: '03',
-      kicker: { en: 'Website · live', ar: 'موقع · يعمل' },
+      kicker: { en: 'Website · live', ar: 'موقع · شغّال' },
       title: { en: 'Nuwairat, the learning site', ar: 'نُوَيْرات، موقع التعلّم' },
       paras: [
-        { en: 'A play-based site for non-Arabic speakers and children, built around three doors: Arabic, Qur\u2019an and Tajweed, and Islamic studies. Plus adhkar to read and the stories to watch.', ar: 'موقع للتعلّم باللعب لغير الناطقين بالعربية وللأطفال، مبني على ثلاثة أبواب: العربية، والقرآن والتجويد، والإسلاميات. وفي الموقع أيضًا أذكار تُقرأ وحكايات تُشاهد.' },
-        { en: 'Students sign in, play, and keep their stars. The teacher sees the class, resets a PIN, and follows who is stuck.', ar: 'الطالب يدخل ويلعب وتُحفظ نجومه، والمعلمة ترى الفصل، وتعيد ضبط الرقم السري، وتتابع موضع كل طالب.' }
+        { en: 'A play-based site for non-Arabic speakers and children, built around three doors: Arabic, Qur\u2019an and Tajweed, and Islamic studies. Plus adhkar to read and the stories to watch.', ar: 'موقع تعلّم باللعب لغير الناطقين بالعربي وللأطفال، مبني على تلات أبواب: عربي، قرآن وتجويد، وإسلاميات. وكمان أذكار تتقرا وحكايات تتفرج عليها.' },
+        { en: 'Students sign in, play, and keep their stars. The teacher sees the class, resets a PIN, and follows who is stuck.', ar: 'الطالب بيدخل، بيلعب، ونجومه بتتحفظ. والمعلمة بتشوف الفصل، بتعمل ريسِت للـPIN، وبتتابع مين واقف فين.' }
       ],
       facts: [
-        { en: 'Three subject doors, plus adhkar and stories', ar: 'ثلاثة أبواب، وأذكار وحكايات أيضًا' },
-        { en: 'Accounts for students and teachers', ar: 'حسابات للطلاب والمعلمين' },
-        { en: 'English and Arabic, girl and boy', ar: 'بالإنجليزية والعربية، لولد وبنت' }
+        { en: 'Three subject doors, plus adhkar and stories', ar: 'تلات أبواب، وكمان أذكار وحكايات' },
+        { en: 'Accounts for students and teachers', ar: 'حسابات للطلبة وللمعلمين' },
+        { en: 'English and Arabic, girl and boy', ar: 'إنجليزي وعربي، بنت وولد' }
       ],
       media: { img: 'assets/nuwairat-welcome.png', alt: 'The Nuwairat welcome page' },
       link: { href: 'https://fatmasamehedu-cyber.github.io/nuwairat/', label: { en: 'Open the site ↗', ar: 'افتح الموقع ↗' } }
@@ -50,13 +50,13 @@ var EX = {
       kicker: { en: 'Teaching tool', ar: 'أداة تعليم' },
       title: { en: 'The whiteboard', ar: 'السبورة' },
       paras: [
-        { en: 'A board inside the site that I can share live with a student through a short link. Pen, shapes, stamps, and a library of backgrounds.', ar: 'سبورة داخل الموقع أشاركها مباشرة مع الطالب عبر رابط قصير. قلم، وأشكال، وأختام، ومكتبة خلفيات.' },
-        { en: 'Everything saves to the account, so a lesson can be picked up later instead of rebuilt.', ar: 'كل شيء يُحفظ على الحساب، فيُستكمل الدرس لاحقًا بدل أن يُبنى من جديد.' }
+        { en: 'A board inside the site that I can share live with a student through a short link. Pen, shapes, stamps, and a library of backgrounds.', ar: 'سبورة جوه الموقع بشاركها لايف مع الطالب من خلال لينك قصير. قلم، أشكال، أختام، ومكتبة خلفيات.' },
+        { en: 'Everything saves to the account, so a lesson can be picked up later instead of rebuilt.', ar: 'كل حاجة بتتحفظ على الحساب، فالدرس يتكمّل بعدين بدل ما يتبني من الأول.' }
       ],
       facts: [
-        { en: 'Live share with one link', ar: 'مشاركة مباشرة برابط واحد' },
-        { en: 'Teacher-only, saved per account', ar: 'للمعلمة وحدها، وتُحفظ على الحساب' },
-        { en: 'Works on phone and laptop', ar: 'تعمل على الهاتف والحاسوب' }
+        { en: 'Live share with one link', ar: 'مشاركة لايف بلينك واحد' },
+        { en: 'Teacher-only, saved per account', ar: 'للمعلمة بس، وبتتحفظ على الحساب' },
+        { en: 'Works on phone and laptop', ar: 'بتشتغل على الموبايل واللابتوب' }
       ],
       motif: 'board'
     },
@@ -65,13 +65,13 @@ var EX = {
       kicker: { en: 'Identity', ar: 'الهوية' },
       title: { en: 'The character', ar: 'الشخصية' },
       paras: [
-        { en: 'A sticker-style girl in a pink khimar with a pin, white clothes, drawn to a fixed set of features. She hosts the videos, sits on the site, and carries the brand.', ar: 'فتاة بأسلوب الملصقات، بخمار وردي عليه دبوس، وثياب بيضاء، بملامح ثابتة. هي التي تقدّم الفيديوهات، وتحضر في الموقع، وتحمل الهوية.' },
-        { en: 'She is the one thing that does not get redrawn. New work goes around her, not the other way.', ar: 'هي الشيء الوحيد الذي لا يتغيّر رسمه. والعمل الجديد يُبنى حولها، لا العكس.' }
+        { en: 'A sticker-style girl in a pink khimar with a pin, white clothes, drawn to a fixed set of features. She hosts the videos, sits on the site, and carries the brand.', ar: 'بنت ستيكر بخمار بمبي عليه دبوس، وهدوم بيضا، بملامح ثابتة. هي اللي بتقدّم الفيديوهات، وقاعدة على الموقع، وشايلة الهوية.' },
+        { en: 'She is the one thing that does not get redrawn. New work goes around her, not the other way.', ar: 'هي الحاجة الوحيدة اللي مايتغيّرش رسمها. الشغل الجديد بيتبني حواليها، مش العكس.' }
       ],
       facts: [
-        { en: 'Pink khimar only, clothes stay white', ar: 'الخمار وردي فقط، والثياب تبقى بيضاء' },
-        { en: 'Used in videos, the site, and the profile', ar: 'تُستخدم في الفيديوهات والموقع والملف التعريفي' },
-        { en: 'Never inside the picture books', ar: 'ليست في الكتب المصوّرة' }
+        { en: 'Pink khimar only, clothes stay white', ar: 'الخمار بمبي بس، والهدوم بتفضل بيضا' },
+        { en: 'Used in videos, the site, and the profile', ar: 'بتستخدم في الفيديوهات والموقع والبروفايل' },
+        { en: 'Never inside the picture books', ar: 'مش موجودة جوه الكتب المصوّرة' }
       ],
       media: { img: 'assets/c.webp', alt: 'The teacher character' }
     }
@@ -87,50 +87,50 @@ var VIDEOS = [];
 
 var MATERIALS = [
   {id:"letters", group:"arabic", dir:'assets/materials/letters', count:28,
-   title:{en:"Arabic letters, one at a time", ar:"حروف العربية، حرف واحد في كل شريحة"},
-   line:{en:"Twenty-eight slides, one letter each, for children meeting the Arabic alphabet for the first time.", ar:"٢٨ شريحة، كل شريحة حرف، للأطفال الذين يلقون الحروف العربية لأول مرة."}},
+   title:{en:"Arabic letters, one at a time", ar:"حروف العربي، حرف واحد في كل سلايد"},
+   line:{en:"Twenty-eight slides, one letter each, for children meeting the Arabic alphabet for the first time.", ar:"٢٨ سلايد، كل سلايد حرف، للأطفال اللي بيقابلو الحروف العربية لأول مرة."}},
   {id:"vowels", group:"arabic", dir:'assets/materials/vowels', count:40,
    title:{en:"Noor Al-Bayan: the vowels", ar:"نور البيان: الحركات"},
-   line:{en:"Forty slides: the three vowels, then every letter carrying a fathah, with transliteration.", ar:"٤٠ شريحة: الحركات الثلاثة، ثم كل حرف بالفتحة مع النطق بالحروف اللاتينية."}},
+   line:{en:"Forty slides: the three vowels, then every letter carrying a fathah, with transliteration.", ar:"٤٠ سلايد: الحركات الثلاثة، وبعدين كل حرف بالفتحة مع النطق بالحروف اللاتينية."}},
   {id:"positions", group:"arabic", dir:'assets/materials/positions', count:42,
    title:{en:"Letters, in every position", ar:"الحرف في أول الكلمة ووسطها وآخرها"},
-   line:{en:"Forty-two slides: each letter on its own, then at the start, in the middle and at the end of a word.", ar:"٤٢ شريحة: الحرف وحده، ثم في أول الكلمة ووسطها وآخرها."}},
+   line:{en:"Forty-two slides: each letter on its own, then at the start, in the middle and at the end of a word.", ar:"٤٢ سلايد: الحرف لوحده، وبعدين في أول الكلمة ووسطها وآخرها."}},
   {id:"words", group:"arabic", dir:'assets/materials/words', count:16,
    title:{en:"The Arabic words: noun, verb, particle", ar:"الكلمة: اسم وفعل وحرف"},
-   line:{en:"Sixteen slides on the three kinds of Arabic word, from the Little Learners series.", ar:"١٦ شريحة عن أنواع الكلمة الثلاثة، من سلسلة Little Learners."}},
+   line:{en:"Sixteen slides on the three kinds of Arabic word, from the Little Learners series.", ar:"١٦ سلايد عن أنواع الكلمة التلاتة، من سلسلة Little Learners."}},
   {id:"demonstratives", group:"arabic", dir:'assets/materials/demonstratives', count:29,
    title:{en:"Demonstrative nouns", ar:"أسماء الإشارة"},
-   line:{en:"Twenty-nine slides on this, that, these and those, with the Arabic forms on every slide.", ar:"٢٩ شريحة عن أسماء الإشارة: هذا، ذلك، هؤلاء، تلك، والصيغ العربية في كل شريحة."}},
+   line:{en:"Twenty-nine slides on this, that, these and those, with the Arabic forms on every slide.", ar:"٢٩ سلايد عن أسماء الإشارة: هذا، ذلك، هؤلاء، تلك، والصيغ العربية في كل سلايد."}},
   {id:"qalqalah", group:"tajweed", dir:'assets/materials/qalqalah', count:14,
    title:{en:"Qalqalah, the Tajweed rule", ar:"حكم القلقلة"},
-   line:{en:"Fourteen slides: what qalqalah is, its five letters, how it is said, and its three kinds.", ar:"١٤ شريحة: ما هي القلقلة، وحروفها الخمسة، وكيف تُقال، وأنواعها الثلاثة."}},
+   line:{en:"Fourteen slides: what qalqalah is, its five letters, how it is said, and its three kinds.", ar:"١٤ سلايد: يعني إيه قلقلة، وحروفها الخمسة، وإزاي تتقال، وأنواعها التلاتة."}},
   {id:"lam", group:"tajweed", dir:'assets/materials/lam', count:14,
    title:{en:"Lam saakinah, the Tajweed rules", ar:"أحكام لام الساكنة"},
-   line:{en:"Fourteen slides: the four kinds of lam saakinah, their rules, and examples.", ar:"١٤ شريحة: أنواع لام الساكنة الأربعة وأحكامها وأمثلتها."}},
+   line:{en:"Fourteen slides: the four kinds of lam saakinah, their rules, and examples.", ar:"١٤ سلايد: أنواع لام الساكنة الأربعة وأحكامها وأمثلتها."}},
   {id:"seerah", group:"seerah", dir:'assets/materials/seerah', count:12,
    title:{en:"Muhammad as a child", ar:"محمد في طفولته"},
-   line:{en:"A Seerah lesson on his childhood: twelve slides, questions and answers.", ar:"درس سيرة عن طفولته: ١٢ شريحة، أسئلة وإجابات."}},
+   line:{en:"A Seerah lesson on his childhood: twelve slides, questions and answers.", ar:"درس سيرة عن طفولته: ١٢ سلايد، أسئلة وإجابات."}},
   {id:"worked", group:"seerah", dir:'assets/materials/worked', count:8,
-   title:{en:"Muhammad worked hard", ar:"محمد يعمل"},
-   line:{en:"Eight slides: a Seerah lesson on his first work as a shepherd and then as a merchant.", ar:"٨ شرائح: درس سيرة عن أول عمل له راعيًا ثم تاجرًا."}},
+   title:{en:"Muhammad worked hard", ar:"محمد اشتغل"},
+   line:{en:"Eight slides: a Seerah lesson on his first work as a shepherd and then as a merchant.", ar:"٨ سلايد: درس سيرة عن أول شغل ليه كراعي وبعدين كتاجر."}},
   {id:"family", group:"seerah", dir:'assets/materials/family', count:8,
    title:{en:"The Prophet's family", ar:"أهل النبي"},
-   line:{en:"Eight slides: his family, his first wife, his children, and how he treated them.", ar:"٨ شرائح: أهله، وأول زوجاته، وأولاده، وكيف كان يعاملهم."}},
+   line:{en:"Eight slides: his family, his first wife, his children, and how he treated them.", ar:"٨ سلايد: أهله، وأول زوجاته، وأولاده، وإزاي كان بيعاملهم."}},
   {id:"sahabah", group:"seerah", dir:'assets/materials/sahabah', count:10,
    title:{en:"Sahabah, the companions", ar:"الصحابة"},
-   line:{en:"Ten slides: a question and answer lesson about the companions.", ar:"١٠ شرائح: درس أسئلة وإجابات عن الصحابة."}},
+   line:{en:"Ten slides: a question and answer lesson about the companions.", ar:"١٠ سلايد: درس أسئلة وإجابات عن الصحابة."}},
   {id:"wudoo", group:"seerah", dir:'assets/materials/wudoo', count:15,
    title:{en:"Little Hearts: Wudoo", ar:"الوضوء خطوة خطوة"},
-   line:{en:"Fifteen slides: a step by step wudoo lesson, with new words and numbered steps.", ar:"١٥ شريحة: درس وضوء خطوة خطوة، بكلمات جديدة وخطوات مرقّمة."}},
+   line:{en:"Fifteen slides: a step by step wudoo lesson, with new words and numbered steps.", ar:"١٥ سلايد: درس وضوء خطوة خطوة، بكلمات جديدة وخطوات مرقّمة."}},
   {id:"hamzah", group:"tajweed", dir:'assets/materials/hamzah', count:6,
    title:{en:"The connecting hamzah", ar:"همزة الوصل"},
-   line:{en:"Six slides on the hamzah that opens a word: where it comes, and when it is said and when it is dropped.", ar:"٦ شرائح عن همزة الوصل: مكانها، ومتى تُقال ومتى تسقط."}},
+   line:{en:"Six slides on the hamzah that opens a word: where it comes, and when it is said and when it is dropped.", ar:"٦ سلايد عن همزة الوصل: مكانها، وإمتى تتقال وإمتى تسقط."}},
   {id:"noon", group:"tajweed", dir:'assets/materials/noon', count:16,
    title:{en:"Noon saakin and tanween", ar:"أحكام النون الساكنة والتنوين"},
-   line:{en:"Sixteen slides: izhaar, idghaam, iqlaab and ikhfaa, the letters of each, and how each one is said.", ar:"١٦ شريحة: الإظهار والإدغام والإقلاب والإخفاء، وحروف كل حكم، وكيف يُنطق."}},
+   line:{en:"Sixteen slides: izhaar, idghaam, iqlaab and ikhfaa, the letters of each, and how each one is said.", ar:"١٦ سلايد: الإظهار والإدغام والإقلاب والإخفاء، وحروف كل حكم، وإزاي يتنطق."}},
   {id:"sections", group:"tajweed", dir:'assets/materials/sections', count:12,
    title:{en:"Sections of letters", ar:"أقسام الحروف"},
-   line:{en:"Twelve slides: the heavy letters and the light ones, and how each is said.", ar:"١٢ شريحة: الحروف المفخّمة والحروف المرقّقة، وكيف يُنطق كل واحد."}},
+   line:{en:"Twelve slides: the heavy letters and the light ones, and how each is said.", ar:"١٢ سلايد: الحروف المفخّمة والحروف المرقّقة، وإزاي يتنطق كل واحد."}},
 ];
 
 (function () {
@@ -174,6 +174,7 @@ var MATERIALS = [
     var lb = document.querySelector('.lang span');
     lb.textContent = lang === 'ar' ? 'English' : 'عربي';
     document.querySelector('.lang').setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
+    soundBtn.setAttribute('aria-label', soundOn ? (lang === 'ar' ? 'إيقاف الصوت' : 'Turn sound off') : (lang === 'ar' ? 'تشغيل الصوت' : 'Turn sound on'));
     renderMaterials();
     renderVideos();
   }
@@ -196,7 +197,7 @@ var MATERIALS = [
   soundBtn.addEventListener('click', function () {
     soundOn = !soundOn;
     soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
-    soundBtn.setAttribute('aria-label', soundOn ? 'Turn sound off' : 'Turn sound on');
+    soundBtn.setAttribute('aria-label', soundOn ? (lang === 'ar' ? 'إيقاف الصوت' : 'Turn sound off') : (lang === 'ar' ? 'تشغيل الصوت' : 'Turn sound on'));
     chime(760);
   });
 
@@ -265,7 +266,6 @@ var MATERIALS = [
     seerah: { en: 'Seerah', ar: 'السيرة' }
   };
   var matGrid = document.getElementById('mat-grid');
-  function deckCount(n) { return lang === 'ar' ? n + ' ملفات' : n + (n === 1 ? ' deck' : ' decks'); }
   var openGroup = 'arabic';
   function renderMaterials() {
     if (!matGrid) return;
@@ -312,7 +312,7 @@ var MATERIALS = [
         b.querySelector('.mat-play').textContent = lang === 'ar' ? 'افتح' : 'Open';
         b.querySelector('.mat-title').textContent = t(m.title);
         b.querySelector('.mat-line').textContent = t(m.line);
-        b.querySelector('.mat-meta').textContent = m.count + (lang === 'ar' ? ' شريحة' : ' slides');
+        b.querySelector('.mat-meta').textContent = m.count + (lang === 'ar' ? ' سلايد' : ' slides');
         grid.appendChild(b);
       });
       panel.appendChild(grid);
@@ -332,8 +332,8 @@ var MATERIALS = [
     if (!vDeck) return;
     var n = vIndex + 1;
     vimg.src = vDeck.dir + '/' + pad2(n) + '.webp';
-    vimg.alt = t(vDeck.title) + (lang === 'ar' ? ' — شريحة ' : ' — slide ') + n;
-    vcount.textContent = n + ' / ' + vDeck.count;
+    vimg.alt = t(vDeck.title) + (lang === 'ar' ? ' — سلايد ' : ' — slide ') + n;
+    vcount.textContent = (lang === 'ar' ? arDigits(n) : n) + ' / ' + (lang === 'ar' ? arDigits(vDeck.count) : vDeck.count);
   }
   function openDeck(i) {
     vDeck = MATERIALS[i];
@@ -359,8 +359,9 @@ var MATERIALS = [
     viewer.addEventListener('click', function (e) { if (e.target === viewer) closeViewer(); });
     document.addEventListener('keydown', function (e) {
       if (!viewer.open) return;
-      if (e.key === 'ArrowRight') step(1);
-      else if (e.key === 'ArrowLeft') step(-1);
+      var rtl = document.documentElement.dir === 'rtl';
+      if (e.key === 'ArrowRight') step(rtl ? -1 : 1);
+      else if (e.key === 'ArrowLeft') step(rtl ? 1 : -1);
       else if (e.key === 'Escape') closeViewer();
     });
   }
@@ -411,7 +412,7 @@ var MATERIALS = [
       }
       var pl = document.createElement('span');
       pl.className = 'vid-play';
-      pl.textContent = lang === 'ar' ? 'شاهد' : 'Watch';
+      pl.textContent = lang === 'ar' ? 'اتفرج' : 'Watch';
       th.appendChild(pl);
       b.querySelector('.vid-cap').textContent = pad2(v.n);
       var note = v.note && (v.note[lang] || v.note.en);
@@ -453,7 +454,7 @@ var MATERIALS = [
     } else {
       var p = document.createElement('p');
       p.className = 'player-empty';
-      p.textContent = lang === 'ar' ? 'لم يُضَف الفيديو بعد.' : 'This video has not been added yet.';
+      p.textContent = lang === 'ar' ? 'الفيديو لسه ما اتحمّلش.' : 'This video has not been added yet.';
       pStage.appendChild(p);
     }
   }
@@ -486,8 +487,9 @@ var MATERIALS = [
     player.addEventListener('click', function (e) { if (e.target === player) closePlayer(); });
     document.addEventListener('keydown', function (e) {
       if (!player.open) return;
-      if (e.key === 'ArrowRight') stepVideo(1);
-      else if (e.key === 'ArrowLeft') stepVideo(-1);
+      var rtl = document.documentElement.dir === 'rtl';
+      if (e.key === 'ArrowRight') stepVideo(rtl ? -1 : 1);
+      else if (e.key === 'ArrowLeft') stepVideo(rtl ? 1 : -1);
       else if (e.key === 'Escape') closePlayer();
     });
   }
