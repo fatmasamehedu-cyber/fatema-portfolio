@@ -369,6 +369,21 @@ var MATERIALS = [
     });
   }
 
+
+  var certBox = document.getElementById('certbox'), certImg = document.getElementById('certbox-img');
+  if (certBox && certImg) {
+    document.querySelectorAll('.cert').forEach(function (b) {
+      b.addEventListener('click', function () {
+        certImg.src = b.dataset.cert;
+        certImg.alt = b.querySelector('img').alt;
+        if (certBox.showModal) { try { certBox.showModal(); } catch (e) { certBox.setAttribute('open', ''); } }
+        else certBox.setAttribute('open', '');
+      });
+    });
+    var cc = document.querySelector('.certbox-close');
+    if (cc) cc.addEventListener('click', function () { if (certBox.close) certBox.close(); else certBox.removeAttribute('open'); });
+    certBox.addEventListener('click', function (e) { if (e.target === certBox) { if (certBox.close) certBox.close(); } });
+  }
   var vidGrid = document.getElementById('vid-grid');
   var vidSection = document.getElementById('videos');
   var vidCountEl = document.getElementById('vid-count');

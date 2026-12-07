@@ -259,3 +259,20 @@ html[dir="rtl"] .vid-play,html[dir="rtl"] .mat-play{right:auto;left:14px}
   .sheet-body{max-height:88vh}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* credentials */
+.certs{padding:clamp(56px,7vw,104px) clamp(20px,4vw,64px);border-top:1px solid var(--line);background:var(--paper)}
+.certs h2{font-size:clamp(24px,3vw,38px);margin:10px 0 18px;max-width:30ch}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:clamp(16px,2.5vw,28px);margin-top:clamp(20px,3vw,34px)}
+.cert{display:flex;flex-direction:column;gap:12px;padding:0;border:1px solid rgba(43,33,25,.14);background:#fff;cursor:pointer;text-align:start;font:inherit;color:inherit;transition:transform .18s ease,box-shadow .18s ease}
+.cert:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(43,33,25,.12)}
+.cert img{width:100%;height:auto;display:block}
+.cert-cap{display:flex;flex-direction:column;gap:4px;padding:12px 14px 16px;font-size:.86rem;line-height:1.5}
+.cert-cap b{font-weight:600;font-size:.9rem}
+.cert-cap span{opacity:.65}
+.certs-sum{max-width:62ch;line-height:1.7;opacity:.8}
+.certbox{padding:0;border:0;background:transparent;max-width:96vw;max-height:94vh}
+.certbox img{max-width:94vw;max-height:88vh;display:block;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.certbox-close{position:fixed;top:14px;inset-inline-end:16px;font-size:28px;line-height:1;background:rgba(255,255,255,.92);border:0;width:44px;height:44px;border-radius:50%;cursor:pointer;z-index:2}
+.certbox::backdrop{background:rgba(20,14,10,.82)}
