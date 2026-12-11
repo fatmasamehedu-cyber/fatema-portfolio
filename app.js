@@ -11,7 +11,7 @@ var EX = {
         { en: '80 episodes, released as they are finished', ar: '٨٠ حلقة، تُنشر واحدة بعد الأخرى فور الانتهاء منها' },
         { en: 'Hadith text never altered, always fully vocalised', ar: 'نص الحديث لا يتغيّر، وهو دائمًا مشكول' },
         { en: 'Posted on LinkedIn as each one lands', ar: 'تُنشر على لينكدإن مع كل حلقة' },
-        { en: 'All of them on YouTube, at @nuwairattales', ar: 'كلها على يوتيوب، على @nuwairattales' }
+        { en: 'Now on YouTube, at @nuwairattales', ar: 'الآن على يوتيوب، على @nuwairattales' }
       ],
       link: { href: 'https://www.youtube.com/@nuwairattales', label: { en: 'Watch on YouTube ↗', ar: 'شاهد على يوتيوب ↗' } },
       motif: 'stories'
