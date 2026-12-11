@@ -230,6 +230,9 @@ html[dir="rtl"] .ch-sub{direction:ltr;text-align:right;font-family:var(--sans)}
 .ch-sign{display:flex;align-items:flex-end;gap:clamp(14px,2.6vw,40px);margin-top:clamp(24px,3vw,42px)}
 .ch-sign .mark{padding-bottom:26px;font-size:14px}
 .ch-sign .char{width:clamp(148px,15vw,200px);margin:0}
+@media (min-width:901px){
+  .ch-sign{margin-bottom:calc(-1 * clamp(44px,6vw,84px))}
+}
 html[dir="rtl"] .ch-handle{letter-spacing:0}
 .ch-id{unicode-bidi:isolate;direction:ltr;display:inline-block}
 .ch-facts{list-style:none;display:grid;gap:0;border-top:1px solid rgba(251,244,231,.3);margin-top:6px}
