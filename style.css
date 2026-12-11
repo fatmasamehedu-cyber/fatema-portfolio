@@ -50,7 +50,7 @@ body.loaded .loader{opacity:0;visibility:hidden}
 .right{position:relative;padding:64px;display:flex;align-items:center;overflow:hidden}
 .right-inner{position:relative;z-index:2;max-width:660px}
 .grid{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(123,31,53,.09) 1px,transparent 1px);background-size:96px 100%;pointer-events:none}
-.circle{position:absolute;top:16px;right:24px;width:150px;height:150px;border-radius:50%;background:var(--pink);pointer-events:none}
+.circle{position:absolute;top:-140px;right:60px;width:330px;height:330px;border-radius:50%;background:var(--pink);pointer-events:none}
 .bar{position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--gold);pointer-events:none}
 .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--maroon);margin-bottom:22px}
 h1{font-size:clamp(38px,4.4vw,66px);max-width:17ch}
@@ -247,8 +247,8 @@ html[dir="rtl"] .ch-facts .v{font-family:var(--ar);line-height:1.6}
   .field-foot{flex-direction:column;align-items:center;gap:4px}
   .char{width:150px;margin:8px 0 -6px}
   .mark{padding:4px 0 6px;font-size:13.5px;text-align:center}
-  .right{padding:150px 20px 44px;order:1}
-  .circle{width:112px;height:112px;top:16px;right:18px}
+  .right{padding:34px 20px 44px;order:1}
+  .circle{width:190px;height:190px;top:-96px;right:-54px}
   .bar{width:4px}
   .grid{background-size:64px 100%}
   .eyebrow{font-size:10px;letter-spacing:.2em;margin-bottom:16px}
