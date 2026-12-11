@@ -139,6 +139,15 @@ var MATERIALS = [
   var root = document.documentElement;
   var lang = 'en';
   function t(o) { return o ? (o[lang] || o.en || '') : ''; }
+  // The language picked here travels with the reader: the stories page opens in it.
+  function withLang(href) {
+    if (!href || href.indexOf('/nuwairat/stories/') === -1) return href;
+    try {
+      var u = new URL(href, location.href);
+      u.searchParams.set('lang', lang);
+      return u.toString();
+    } catch (e) { return href; }
+  }
 
   var order = ['stories', 'books', 'site', 'board'].filter(function (k) { return EX[k]; });
   var cardsEl = document.getElementById('cards');
@@ -237,7 +246,7 @@ var MATERIALS = [
     as.innerHTML = '';
     if (it.link) {
       var a = document.createElement('a');
-      a.className = 'cta'; a.href = it.link.href; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'cta'; a.href = withLang(it.link.href); a.target = '_blank'; a.rel = 'noopener';
       a.textContent = t(it.link.label);
       as.appendChild(a);
     }
