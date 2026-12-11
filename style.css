@@ -227,6 +227,9 @@ html[dir="rtl"] .ch-sub{direction:ltr;text-align:right;font-family:var(--sans)}
 .ch-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .channel .btn{background:var(--paper);color:var(--maroon)}
 .channel .btn.ghost{background:transparent;color:var(--paper);border:1px solid rgba(251,244,231,.5)}
+.ch-sign{display:flex;align-items:flex-end;gap:clamp(14px,2.6vw,40px);margin-top:clamp(24px,3vw,42px)}
+.ch-sign .mark{padding-bottom:26px;font-size:14px}
+.ch-sign .char{width:clamp(148px,15vw,200px);margin:0}
 html[dir="rtl"] .ch-handle{letter-spacing:0}
 .ch-id{unicode-bidi:isolate;direction:ltr;display:inline-block}
 .ch-facts{list-style:none;display:grid;gap:0;border-top:1px solid rgba(251,244,231,.3);margin-top:6px}
@@ -291,6 +294,9 @@ html[dir="rtl"] .ch-facts .v{font-family:var(--ar);line-height:1.6}
   .ch-lede{font-size:15px}
   .ch-actions{gap:8px}
   .ch-actions .btn{flex:1 1 auto;text-align:center;padding:14px 18px}
+  .ch-sign{flex-direction:column;align-items:center;gap:4px;margin-top:26px}
+  .ch-sign .mark{padding:0;text-align:center;font-size:13.5px}
+  .ch-sign .char{width:150px}
   .nav{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
