@@ -10,10 +10,9 @@ var EX = {
       facts: [
         { en: '80 episodes, released as they are finished', ar: '٨٠ حلقة، تُنشر واحدة بعد الأخرى فور الانتهاء منها' },
         { en: 'Hadith text never altered, always fully vocalised', ar: 'نص الحديث لا يتغيّر، وهو دائمًا مشكول' },
-        { en: 'Posted on LinkedIn as each one lands', ar: 'تُنشر على لينكدإن مع كل حلقة' },
-        { en: 'Now on YouTube, at @nuwairattales', ar: 'الآن على يوتيوب، على @nuwairattales' }
+        { en: 'Posted on LinkedIn as each one lands', ar: 'تُنشر على لينكدإن مع كل حلقة' }
       ],
-      link: { href: 'https://www.youtube.com/@nuwairattales', label: { en: 'Watch on YouTube ↗', ar: 'شاهد على يوتيوب ↗' } },
+      link: { href: 'https://fatmasamehedu-cyber.github.io/nuwairat/stories/', label: { en: 'Watch the stories ↗', ar: 'شاهد الحكايات ↗' } },
       motif: 'stories'
     },
     books: {
