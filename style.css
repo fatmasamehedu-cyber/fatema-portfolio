@@ -30,7 +30,6 @@ body.loaded .loader{opacity:0;visibility:hidden}
 .nav{display:flex;gap:26px;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 .nav a{text-decoration:none;color:var(--maroon);opacity:.85;padding-bottom:3px;border-bottom:1px solid transparent}
 .nav a:hover{border-color:var(--maroon);opacity:1}
-.nav-field{display:none}
 .tools{display:flex;align-items:center;gap:10px}
 .lang,.sound{border:1px solid var(--line);background:transparent;color:var(--maroon);border-radius:999px;padding:8px 15px;font-size:12px;letter-spacing:.06em;transition:.2s}
 .sound{padding:8px 10px;display:grid;place-items:center}
@@ -39,14 +38,9 @@ body.loaded .loader{opacity:0;visibility:hidden}
 .sound[aria-pressed="true"] .wave{opacity:1}
 
 /* hero */
-.hero{display:grid;grid-template-columns:38% 62%;min-height:calc(100vh - 66px)}
-.field{background:var(--maroon);color:var(--paper);padding:34px 40px 0;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden}
-.field::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(251,244,231,.07) 1px,transparent 1px);background-size:96px 100%;pointer-events:none}
-.field > *{position:relative;z-index:1}
-.field-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto}
+.hero{min-height:calc(100vh - 66px)}
 .brand-mark{font-size:12.5px;letter-spacing:.3em;text-transform:uppercase}
 .mark{display:grid;gap:2px;font-size:15px;line-height:1.5;color:var(--pink);padding-bottom:30px}
-.char{width:205px;flex:0 0 auto;margin-right:-46px;filter:drop-shadow(0 18px 24px rgba(43,33,25,.3))}
 .right{position:relative;padding:64px;display:flex;align-items:center;overflow:hidden}
 .right-inner{position:relative;z-index:2;max-width:660px}
 .grid{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(123,31,53,.09) 1px,transparent 1px);background-size:96px 100%;pointer-events:none}
@@ -205,7 +199,6 @@ html[dir="rtl"] .eyebrow,html[dir="rtl"] .card-tag,html[dir="rtl"] .path .k,html
 html[dir="rtl"] .views{margin-left:0;margin-right:auto}
 html[dir="rtl"] .card::after{right:auto;left:24px}
 html[dir="rtl"] .bar{left:auto;right:0}
-html[dir="rtl"] .char{margin-right:0;margin-left:-46px}
 html[dir="rtl"] .path li{padding:16px 40px 16px 0}
 html[dir="rtl"] .path li::before{left:auto;right:0}
 html[dir="rtl"] .vid-count{margin-left:0;margin-right:auto;letter-spacing:0}
@@ -227,9 +220,9 @@ html[dir="rtl"] .ch-sub{direction:ltr;text-align:right;font-family:var(--sans)}
 .ch-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .channel .btn{background:var(--paper);color:var(--maroon)}
 .channel .btn.ghost{background:transparent;color:var(--paper);border:1px solid rgba(251,244,231,.5)}
-.ch-sign{display:flex;align-items:flex-end;gap:clamp(14px,2.6vw,40px);margin-top:clamp(24px,3vw,42px)}
+.ch-sign{display:flex;align-items:flex-end;gap:clamp(14px,2.6vw,40px);margin-top:clamp(24px,3vw,42px);grid-column:1/-1}
 .ch-sign .mark{padding-bottom:26px;font-size:14px}
-.ch-sign .char{width:clamp(148px,15vw,200px);margin:0}
+.ch-sign .char{width:clamp(148px,15vw,200px);margin:0;flex:0 0 auto;filter:drop-shadow(0 18px 24px rgba(43,33,25,.3))}
 @media (min-width:901px){
   .ch-sign{margin-bottom:calc(-1 * clamp(44px,6vw,84px))}
 }
@@ -247,13 +240,8 @@ html[dir="rtl"] .ch-facts .v{font-family:var(--ar);line-height:1.6}
   .top{padding:16px 20px;flex-wrap:wrap;gap:10px 14px}
   .nav{order:3;width:100%;gap:12px;font-size:10px;letter-spacing:.08em;justify-content:flex-start}
   .nav a{white-space:nowrap}
-  .hero{grid-template-columns:1fr;min-height:0}
-  .field{padding:22px 20px 0;min-height:210px;order:2}
-  .nav-field{display:none}
-  .field-foot{flex-direction:column;align-items:center;gap:4px}
-  .char{width:150px;margin:8px 0 -6px}
-  .mark{padding:4px 0 6px;font-size:13.5px;text-align:center}
-  .right{padding:34px 20px 44px;order:1}
+  .hero{min-height:0}
+  .right{padding:34px 20px 44px}
   .circle{width:190px;height:190px;top:-96px;right:-54px}
   .bar{width:4px}
   .grid{background-size:64px 100%}
