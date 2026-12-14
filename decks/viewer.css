@@ -77,8 +77,10 @@ html[dir="rtl"] .lv-zoom{font-family:var(--ar);font-size:13px;letter-spacing:0;t
 .lv-stage.is-zoomed .lv-frame{max-width:none;margin:0 auto}
 
 /* hint */
-.lv-hint{flex:none;text-align:center;font-size:12.5px;color:rgba(251,244,231,.72);padding:8px 16px 0;
-  background:transparent}
+/* the hint keeps its space when it fades, so the slide never changes size */
+.lv-hint{flex:none;min-height:36px;display:grid;place-items:center;text-align:center;font-size:12.5px;
+  color:rgba(251,244,231,.72);padding:6px 16px 0;transition:opacity .35s ease}
+.lv-hint.is-off{opacity:0;visibility:hidden}
 html[dir="rtl"] .lv-hint{font-size:14px}
 
 /* bottom nav */
@@ -97,4 +99,13 @@ html[dir="rtl"] .lv-step{font-family:var(--ar);font-size:14px;letter-spacing:0;t
 @media (max-width:520px){
   .lv-step{font-size:10.5px;letter-spacing:.12em;padding:12px 10px}
   .lv-step .lbl-long{display:none}
+}
+
+/* a phone held upright: the slide runs edge to edge, and the page takes the
+   slide's own paper colour so the lesson fills the screen instead of sitting
+   in a black band */
+@media (max-width:640px) and (orientation:portrait){
+  .lv-stage{padding:0;background:var(--slide-bg,#14100E)}
+  .lv-frame{box-shadow:none}
+  .lv-stage.is-zoomed{background:var(--slide-bg,#14100E)}
 }

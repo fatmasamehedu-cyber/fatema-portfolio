@@ -65,18 +65,33 @@
   function fit() {
     var w = elStage.clientWidth, h = elStage.clientHeight;
     if (!w || !h) return;
+    var fw;
     if (elStage.classList.contains('is-zoomed')) {
-      var zw = Math.max(w * 1.9, 640);
-      elFrame.style.width = zw + 'px';
-      elFrame.style.height = (zw / ar) + 'px';
-      return;
+      // Enlarged: at least as big as the screen is tall, so the slide is
+      // readable and pans sideways.
+      fw = Math.max(w * 1.8, h * ar);
+    } else {
+      fw = Math.min(w, h * ar);
     }
-    var fw = Math.min(w, h * ar);
     elFrame.style.width = fw + 'px';
     elFrame.style.height = (fw / ar) + 'px';
   }
   window.addEventListener('resize', fit);
   window.addEventListener('orientationchange', function () { setTimeout(fit, 120); });
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(elStage);
+
+  // Take the slide's own paper colour so a phone shows the lesson edge to edge.
+  function samplePaper() {
+    try {
+      var cv = document.createElement('canvas');
+      cv.width = 1; cv.height = 1;
+      var ctx = cv.getContext('2d');
+      ctx.drawImage(elImg, 2, 2, 8, 8, 0, 0, 1, 1);
+      var d = ctx.getImageData(0, 0, 1, 1).data;
+      elStage.style.setProperty('--slide-bg', 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')');
+    } catch (e) {}
+  }
+  elImg.addEventListener('load', function () { samplePaper(); fit(); });
 
   var base = D.base || '';
   function src(n) { return base + (n < 10 ? '0' + n : '' + n) + '.webp'; }
@@ -148,7 +163,8 @@
   function hideHint() {
     if (seenHint) return;
     seenHint = true;
-    elHint.hidden = true;
+    elHint.classList.add('is-off');
+    elHint.setAttribute('aria-hidden', 'true');
   }
 
   elHits.addEventListener('click', function (e) {
