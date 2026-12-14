@@ -335,7 +335,7 @@ var DECKS = [
         b.type = 'button';
         b.className = 'mat';
         b.dataset.mat = idx;
-        b.innerHTML = '<span class="mat-thumb"><img alt="" loading="lazy"><span class="mat-play"></span></span>' +
+        b.innerHTML = '<span class="mat-thumb"><img alt=""><span class="mat-play"></span></span>' +
                       '<span class="mat-body"><span class="mat-title"></span><span class="mat-line"></span><span class="mat-meta"></span></span>';
         var img = b.querySelector('img');
         img.src = m.dir + '/cover.webp';
@@ -434,7 +434,7 @@ var DECKS = [
     DECKS.forEach(function (d, i) {
       var card = document.createElement('article');
       card.className = 'deck';
-      card.innerHTML = '<button class="deck-thumb" type="button" data-deck="' + i + '"><img alt="" loading="lazy"><span class="mat-play"></span></button>' +
+      card.innerHTML = '<button class="deck-thumb" type="button" data-deck="' + i + '"><img alt=""><span class="mat-play"></span></button>' +
         '<div class="deck-body"><h3 class="deck-title"></h3><p class="deck-line"></p><p class="deck-meta"></p>' +
         '<div class="deck-actions"><button class="deck-btn" type="button" data-deck="' + i + '"></button>' +
         '<a class="deck-btn ghost"></a></div></div>';
