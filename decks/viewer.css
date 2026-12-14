@@ -109,3 +109,16 @@ html[dir="rtl"] .lv-step{font-family:var(--ar);font-size:14px;letter-spacing:0;t
   .lv-frame{box-shadow:none}
   .lv-stage.is-zoomed{background:var(--slide-bg,#14100E)}
 }
+
+/* a phone turned sideways: squeeze the bar and the buttons so the slide gets
+   nearly the whole height, which is what makes turning it worth doing */
+@media (max-height:480px) and (orientation:landscape){
+  .lv-bar{min-height:0;padding:5px 10px;gap:8px}
+  .lv-name{font-size:13px}
+  .lv-back{padding:5px 10px}
+  .lv-zoom{padding:5px 10px;font-size:10px}
+  .lv-hint{display:none}
+  .lv-stage{padding:6px 8px}
+  .lv-nav{min-height:0;padding:5px 10px calc(5px + env(safe-area-inset-bottom))}
+  .lv-step{min-height:38px;padding:8px 12px}
+}
