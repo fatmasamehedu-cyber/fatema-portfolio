@@ -19,8 +19,8 @@
     fit:    { en: 'Fit', ar: 'ملاءمة' },
     hint:   { en: 'Tap anything on the slide that looks like a button. It works here, as it does in PowerPoint.',
               ar: 'اضغط أي شيء في الشريحة يبدو زرًّا. يعمل هنا كما يعمل في باوربوينت.' },
-    hintPhone:{ en: 'Tap the buttons on the slide; they work here. Turn the phone sideways for a bigger slide.',
-              ar: 'اضغط أزرار الشريحة؛ تعمل هنا. وأدر الهاتف أفقيًّا لترى الشريحة أكبر.' },
+    hintPhone:{ en: 'Tap the buttons on the slide; they work here. Tap Zoom to read a slide larger, or turn the phone sideways.',
+              ar: 'اضغط أزرار الشريحة؛ تعمل هنا. اضغط «تكبير» لترى الشريحة أكبر، أو أدر الهاتف أفقيًّا.' },
     slideOf:{ en: 'Slide {n} of {t}', ar: 'شريحة {n} من {t}' },
     go:     { en: 'Go to slide {n}', ar: 'انتقل إلى الشريحة {n}' },
     alt:    { en: '{title}, slide {n}', ar: '{title}، الشريحة {n}' }
