@@ -329,8 +329,8 @@ html[dir="ltr"] .cert-cap,html[dir="ltr"] .cert-cap b,html[dir="ltr"] .cert-cap 
 .deck-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .deck-btn{display:inline-block;border:1px solid rgba(123,31,53,.45);background:transparent;color:var(--maroon);text-decoration:none;font:inherit;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:12px 18px;border-radius:2px;cursor:pointer;transition:.22s}
 .deck-btn:hover{border-color:var(--maroon);background:rgba(123,31,53,.06)}
-.deck-btn.ghost{background:var(--maroon);border-color:var(--maroon);color:var(--paper)}
-.deck-btn.ghost:hover{background:var(--maroon-deep);border-color:var(--maroon-deep)}
+.deck-btn.solid{background:var(--maroon);border-color:var(--maroon);color:var(--paper)}
+.deck-btn.solid:hover{background:var(--maroon-deep);border-color:var(--maroon-deep)}
 .deck-note{margin-top:22px;font-size:13px;color:var(--ink-soft);max-width:68ch;line-height:1.65}
 html[dir="rtl"] .deck-title{font-family:var(--ar);letter-spacing:0;line-height:1.5}
 html[dir="rtl"] .deck-line{font-family:var(--ar);line-height:1.75}

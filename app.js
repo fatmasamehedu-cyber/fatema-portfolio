@@ -135,15 +135,15 @@ var MATERIALS = [
    line:{en:"Twelve slides: the heavy letters and the light ones, and how each is said.", ar:"١٢ شريحة: الحروف المفخّمة والمرقّقة، وكيف يُنطق كل واحد."}},
 ];
 
-// Interactive PowerPoint decks. Each one is hosted twice: as slide images so a
-// reader can page through it in the browser, and as the real .pptx to download
-// and present. Counts must match the number of images in each folder.
+// Interactive PowerPoint decks. Each one is hosted as slide images so a reader
+// can run the whole lesson in the browser, buttons and all. Counts must match
+// the number of images in each folder.
 var DECKS = [
-  {id:'nabr', dir:'assets/decks/nabr', count:36, file:'assets/decks/an-nabr-interactive.pptx',
+  {id:'nabr', dir:'assets/decks/nabr', count:36,
    title:{en:'The accent (An-Nabr)', ar:'النبر'},
    line:{en:'The accent in recitation: what it is, the five places it appears in the Qur\u2019an, the two exceptions, and a quiz at the end.',
          ar:'النبر في التلاوة: تعريفه، والمواضع الخمسة التي يظهر فيها في القرآن، والاستثناءان، ثم اختبار قصير.'}},
-  {id:'ghun', dir:'assets/decks/ghun', count:25, file:'assets/decks/ghunnah-interactive.pptx',
+  {id:'ghun', dir:'assets/decks/ghun', count:25,
    title:{en:'Ghunnah', ar:'الغنّة'},
    line:{en:'What the ghunnah is, how it is pronounced, the four kinds with their examples, then a revision table and a quiz.',
          ar:'الغنّة: ما هي، وكيف تنطق، وأنواعها الأربعة بأمثلتها، ثم مراجعة سريعة واختبار قصير.'}},
@@ -423,7 +423,7 @@ var DECKS = [
       card.className = 'deck';
       card.innerHTML = '<a class="deck-thumb"><img alt=""><span class="mat-play"></span></a>' +
         '<div class="deck-body"><h3 class="deck-title"></h3><p class="deck-line"></p><p class="deck-meta"></p>' +
-        '<div class="deck-actions"><a class="deck-btn"></a><a class="deck-btn ghost"></a></div></div>';
+        '<div class="deck-actions"><a class="deck-btn solid"></a></div></div>';
       var thumb = card.querySelector('.deck-thumb');
       thumb.href = href;
       var img = card.querySelector('img');
@@ -438,10 +438,6 @@ var DECKS = [
       var open = card.querySelector('.deck-btn');
       open.href = href;
       open.textContent = lang === 'ar' ? 'افتح الدرس' : 'Open the lesson';
-      var dl = card.querySelector('.deck-btn.ghost');
-      dl.href = d.file;
-      dl.setAttribute('download', d.file.split('/').pop());
-      dl.textContent = lang === 'ar' ? 'نزّل الملف .pptx' : 'Download .pptx';
       deckGrid.appendChild(card);
     });
   }
