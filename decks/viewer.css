@@ -1,0 +1,100 @@
+@font-face{font-family:Aime;src:url(../assets/aime-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Aime;font-weight:700;src:url(../assets/aime-700.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Mel;src:url(../assets/melange-grotesk-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Naskh;src:url(../assets/NotoNaskhArabic-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Naskh;font-weight:700;src:url(../assets/NotoNaskhArabic-Bold.woff2) format("woff2");font-display:swap}
+
+:root{
+  --maroon:#7B1F35; --maroon-deep:#66182A; --paper:#FBF4E7; --cream:#F6EDDD;
+  --gold:#C29A4B; --ink:#2B2119; --ink-soft:#4A3C2E; --night:#14100E;
+  --serif:Aime,Georgia,serif; --sans:Mel,system-ui,sans-serif; --ar:Naskh,serif;
+  --bar-h:56px; --nav-h:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--night);color:var(--paper);font-family:var(--sans);font-size:15px;line-height:1.5;
+  display:flex;flex-direction:column;min-height:100dvh;overscroll-behavior-y:none;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+html[dir="rtl"] body{font-family:var(--ar);font-size:16px}
+
+/* top bar */
+.lv-bar{display:flex;align-items:center;gap:14px;min-height:var(--bar-h);padding:10px 18px;
+  border-bottom:1px solid rgba(251,244,231,.16);background:rgba(20,16,14,.96);position:relative;z-index:3}
+.lv-back{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:rgba(251,244,231,.86);border:1px solid rgba(251,244,231,.28);border-radius:999px;padding:8px 14px;transition:.2s;white-space:nowrap}
+.lv-back:hover{border-color:var(--paper);background:rgba(251,244,231,.1)}
+html[dir="rtl"] .lv-back{font-family:var(--ar);font-size:13px;letter-spacing:0;text-transform:none}
+.lv-back-i{font-size:14px;line-height:1}
+html[dir="rtl"] .lv-back-i{transform:scaleX(-1)}
+html[dir="rtl"] .arw{transform:scaleX(-1)}
+.lv-dl{direction:ltr}
+.lv-name{flex:1;min-width:0;font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(251,244,231,.94)}
+html[dir="rtl"] .lv-name{font-family:var(--ar);font-size:18px;letter-spacing:0}
+.lv-tools{display:flex;align-items:center;gap:10px;flex:none}
+.lv-count{font-size:11px;letter-spacing:.14em;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+html[dir="rtl"] .lv-count{letter-spacing:0;font-size:13px}
+.lv-zoom{border:1px solid rgba(251,244,231,.28);background:transparent;border-radius:999px;padding:7px 13px;
+  font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;transition:.2s}
+.lv-zoom:hover{border-color:var(--paper)}
+.lv-zoom[aria-pressed="true"]{background:var(--paper);color:var(--night);border-color:var(--paper)}
+html[dir="rtl"] .lv-zoom{font-family:var(--ar);font-size:13px;letter-spacing:0;text-transform:none}
+.lv-dl{border:1px solid rgba(251,244,231,.22);border-radius:999px;padding:7px 12px;font-size:10.5px;
+  letter-spacing:.1em;color:rgba(251,244,231,.72);transition:.2s;white-space:nowrap}
+.lv-dl:hover{border-color:var(--paper);color:var(--paper)}
+@media (max-width:720px){
+  .lv-bar{gap:8px;padding:8px 10px}
+  .lv-back-t{display:none}
+  .lv-back{padding:8px 10px}
+  .lv-name{font-size:14px}
+  .lv-dl{display:none}
+}
+
+/* progress */
+.lv-progress{height:2px;background:rgba(251,244,231,.14);flex:none;position:relative;z-index:3}
+.lv-progress i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s ease}
+
+/* stage */
+.lv-stage{flex:1;min-height:0;display:grid;place-items:center;padding:10px 12px;position:relative;overflow:hidden}
+.lv-frame{position:relative;width:100%;max-width:1500px;aspect-ratio:var(--ratio,16/9);
+  background:#0B0908;box-shadow:0 30px 70px -40px #000;touch-action:pan-y}
+/* keep the slide itself LTR whatever the page direction is */
+.lv-frame,.lv-hits{direction:ltr}
+.lv-img{width:100%;height:100%;display:block;object-fit:contain;background:#0B0908;user-select:none;-webkit-user-drag:none}
+.lv-hits{position:absolute;inset:0}
+.lv-hit{position:absolute;transform:translate(-50%,-50%);
+  width:max(var(--w),44px);height:max(var(--h),44px);
+  border:0;background:transparent;border-radius:10px;padding:0;cursor:pointer;
+  transition:background .15s ease,box-shadow .15s ease;-webkit-tap-highlight-color:transparent}
+.lv-hit:hover{background:rgba(194,154,75,.14);box-shadow:inset 0 0 0 2px rgba(194,154,75,.6)}
+.lv-hit:focus-visible{outline:3px solid var(--gold);outline-offset:1px;background:rgba(194,154,75,.12)}
+.lv-hit.is-pressed{background:rgba(194,154,75,.3);box-shadow:inset 0 0 0 3px rgba(194,154,75,.95)}
+@media (hover:none){.lv-hit:hover{background:transparent;box-shadow:none}}
+
+/* zoomed: the slide can be enlarged and panned */
+.lv-stage.is-zoomed{display:block;overflow:auto;padding:0;-webkit-overflow-scrolling:touch}
+.lv-stage.is-zoomed .lv-frame{max-width:none;margin:0 auto}
+
+/* hint */
+.lv-hint{flex:none;text-align:center;font-size:12.5px;color:rgba(251,244,231,.72);padding:8px 16px 0;
+  background:transparent}
+html[dir="rtl"] .lv-hint{font-size:14px}
+
+/* bottom nav */
+.lv-nav{display:flex;align-items:center;justify-content:center;gap:12px;min-height:var(--nav-h);
+  padding:8px 14px calc(8px + env(safe-area-inset-bottom));border-top:1px solid rgba(251,244,231,.14);flex:none}
+html[dir="rtl"] .lv-nav{flex-direction:row-reverse}
+.lv-step{flex:1 1 0;max-width:230px;border:1px solid rgba(251,244,231,.32);background:rgba(251,244,231,.06);
+  color:var(--paper);border-radius:2px;padding:12px 16px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:.2s;min-height:46px}
+html[dir="rtl"] .lv-step{font-family:var(--ar);font-size:14px;letter-spacing:0;text-transform:none}
+.lv-step:hover{border-color:var(--paper);background:rgba(251,244,231,.14)}
+.lv-step[disabled]{opacity:.35;cursor:default}
+.lv-step .arw{font-size:15px;line-height:1}
+.lv-step.next{background:var(--maroon);border-color:var(--maroon)}
+.lv-step.next:hover{background:var(--maroon-deep);border-color:var(--maroon-deep)}
+@media (max-width:520px){
+  .lv-step{font-size:10.5px;letter-spacing:.12em;padding:12px 10px}
+  .lv-step .lbl-long{display:none}
+}

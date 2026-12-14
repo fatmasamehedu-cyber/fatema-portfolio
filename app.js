@@ -152,6 +152,13 @@ var DECKS = [
 (function () {
   var root = document.documentElement;
   var lang = 'en';
+  // A lesson page hands the language back when the reader returns.
+  try {
+    var qlang = new URLSearchParams(location.search).get('lang');
+    if (qlang === 'ar' || qlang === 'en') lang = qlang;
+  } catch (e) {}
+  root.lang = lang;
+  root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   function t(o) { return o ? (o[lang] || o.en || '') : ''; }
   // The language picked here travels with the reader: the stories page opens in it.
   function withLang(href) {
@@ -281,6 +288,11 @@ var DECKS = [
     lang = lang === 'ar' ? 'en' : 'ar';
     root.lang = lang;
     root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    try {
+      var u = new URL(location.href);
+      if (lang === 'ar') u.searchParams.set('lang', 'ar'); else u.searchParams.delete('lang');
+      history.replaceState(null, '', u);
+    } catch (e) {}
     paint();
     chime(520);
   });
@@ -398,46 +410,22 @@ var DECKS = [
   }
 
 
-  /* interactive PowerPoint decks */
+  /* interactive PowerPoint decks: each card opens the lesson page, where the
+     deck itself runs in the browser (see decks/viewer.js). */
   var deckGrid = document.getElementById('deck-grid');
-  var deckView = document.getElementById('deckview');
-  var dvImg = document.getElementById('deckview-img');
-  var dvTitle = document.getElementById('deckview-title');
-  var dvCount = document.getElementById('deckview-count');
-  var dvDl = document.getElementById('deckview-dl');
-  var dvIndex = 0, dvDeck = null;
-  function dvNum(n) { return lang === 'ar' ? arDigits(n) : String(n); }
-  function dvShow() {
-    if (!dvDeck) return;
-    var n = dvIndex + 1;
-    dvImg.src = dvDeck.dir + '/' + pad2(n) + '.webp';
-    dvImg.alt = t(dvDeck.title) + (lang === 'ar' ? ' — شريحة ' : ' — slide ') + n;
-    dvTitle.textContent = t(dvDeck.title);
-    dvCount.textContent = dvNum(n) + ' / ' + dvNum(dvDeck.count);
-    dvDl.href = dvDeck.file;
-    dvDl.setAttribute('download', dvDeck.file.split('/').pop());
-  }
-  function dvOpen(i) {
-    dvDeck = DECKS[i];
-    if (!dvDeck) return;
-    dvIndex = 0;
-    dvShow();
-    if (deckView.showModal) { try { deckView.showModal(); } catch (e) { deckView.setAttribute('open', ''); } }
-    else deckView.setAttribute('open', '');
-  }
-  function dvStep(d) { if (!dvDeck) return; dvIndex = (dvIndex + d + dvDeck.count) % dvDeck.count; dvShow(); }
-  function dvClose() { if (deckView.close) deckView.close(); else deckView.removeAttribute('open'); }
 
   function renderDecks() {
     if (!deckGrid) return;
     deckGrid.innerHTML = '';
-    DECKS.forEach(function (d, i) {
+    DECKS.forEach(function (d) {
+      var href = 'decks/' + d.id + '/' + (lang === 'ar' ? '?lang=ar' : '');
       var card = document.createElement('article');
       card.className = 'deck';
-      card.innerHTML = '<button class="deck-thumb" type="button" data-deck="' + i + '"><img alt=""><span class="mat-play"></span></button>' +
+      card.innerHTML = '<a class="deck-thumb"><img alt=""><span class="mat-play"></span></a>' +
         '<div class="deck-body"><h3 class="deck-title"></h3><p class="deck-line"></p><p class="deck-meta"></p>' +
-        '<div class="deck-actions"><button class="deck-btn" type="button" data-deck="' + i + '"></button>' +
-        '<a class="deck-btn ghost"></a></div></div>';
+        '<div class="deck-actions"><a class="deck-btn"></a><a class="deck-btn ghost"></a></div></div>';
+      var thumb = card.querySelector('.deck-thumb');
+      thumb.href = href;
       var img = card.querySelector('img');
       img.src = d.dir + '/cover.webp';
       img.alt = t(d.title) + (lang === 'ar' ? ' — غلاف العرض' : ' — the deck cover');
@@ -445,33 +433,16 @@ var DECKS = [
       card.querySelector('.deck-title').textContent = t(d.title);
       card.querySelector('.deck-line').textContent = t(d.line);
       card.querySelector('.deck-meta').textContent = lang === 'ar'
-        ? arDigits(d.count) + ' شريحة · ملف pptx'
-        : d.count + ' slides · .pptx file';
-      card.querySelector('.deck-btn').textContent = lang === 'ar' ? 'تنقّل في العرض' : 'Page through it';
+        ? arDigits(d.count) + ' شريحة · تفاعلي'
+        : d.count + ' slides · interactive';
+      var open = card.querySelector('.deck-btn');
+      open.href = href;
+      open.textContent = lang === 'ar' ? 'افتح الدرس' : 'Open the lesson';
       var dl = card.querySelector('.deck-btn.ghost');
       dl.href = d.file;
       dl.setAttribute('download', d.file.split('/').pop());
       dl.textContent = lang === 'ar' ? 'نزّل الملف .pptx' : 'Download .pptx';
       deckGrid.appendChild(card);
-    });
-    if (dvDeck) dvShow();
-  }
-
-  if (deckGrid && deckView) {
-    deckGrid.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-deck]');
-      if (b) { e.preventDefault(); dvOpen(+b.dataset.deck); }
-    });
-    document.querySelector('.dv-close').addEventListener('click', dvClose);
-    document.querySelector('.dv-prev').addEventListener('click', function () { dvStep(-1); });
-    document.querySelector('.dv-next').addEventListener('click', function () { dvStep(1); });
-    deckView.addEventListener('click', function (e) { if (e.target === deckView) dvClose(); });
-    document.addEventListener('keydown', function (e) {
-      if (!deckView.open) return;
-      var rtl = document.documentElement.dir === 'rtl';
-      if (e.key === 'ArrowRight') dvStep(rtl ? -1 : 1);
-      else if (e.key === 'ArrowLeft') dvStep(rtl ? 1 : -1);
-      else if (e.key === 'Escape') dvClose();
     });
   }
 
