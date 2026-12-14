@@ -183,6 +183,16 @@
     else if (e.key === 'End') { hideHint(); go(D.count); e.preventDefault(); }
   });
 
+  // A pasted #s= link, or the browser's own back button, moves the lesson too.
+  window.addEventListener('hashchange', function () {
+    var mm = /^#s=(\d+)$/.exec(location.hash || '');
+    if (!mm) return;
+    var n = Math.max(1, Math.min(D.count, +mm[1]));
+    if (n === current) return;
+    if (trail[trail.length - 1] !== n) trail.push(n);
+    render(n);
+  });
+
   // Swipe: left goes forward in English, right goes forward in Arabic.
   var sx = 0, sy = 0, tracking = false;
   elStage.addEventListener('touchstart', function (e) {
