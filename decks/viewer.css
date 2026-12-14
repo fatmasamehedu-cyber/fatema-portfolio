@@ -28,7 +28,6 @@ html[dir="rtl"] .lv-back{font-family:var(--ar);font-size:13px;letter-spacing:0;t
 .lv-back-i{font-size:14px;line-height:1}
 html[dir="rtl"] .lv-back-i{transform:scaleX(-1)}
 html[dir="rtl"] .arw{transform:scaleX(-1)}
-.lv-dl{direction:ltr}
 .lv-name{flex:1;min-width:0;font-family:var(--serif);font-weight:700;font-size:16px;letter-spacing:-.01em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(251,244,231,.94)}
 html[dir="rtl"] .lv-name{font-family:var(--ar);font-size:18px;letter-spacing:0}
@@ -40,15 +39,11 @@ html[dir="rtl"] .lv-count{letter-spacing:0;font-size:13px}
 .lv-zoom:hover{border-color:var(--paper)}
 .lv-zoom[aria-pressed="true"]{background:var(--paper);color:var(--night);border-color:var(--paper)}
 html[dir="rtl"] .lv-zoom{font-family:var(--ar);font-size:13px;letter-spacing:0;text-transform:none}
-.lv-dl{border:1px solid rgba(251,244,231,.22);border-radius:999px;padding:7px 12px;font-size:10.5px;
-  letter-spacing:.1em;color:rgba(251,244,231,.72);transition:.2s;white-space:nowrap}
-.lv-dl:hover{border-color:var(--paper);color:var(--paper)}
 @media (max-width:720px){
   .lv-bar{gap:8px;padding:8px 10px}
   .lv-back-t{display:none}
   .lv-back{padding:8px 10px}
   .lv-name{font-size:14px}
-  .lv-dl{display:none}
 }
 
 /* progress */
