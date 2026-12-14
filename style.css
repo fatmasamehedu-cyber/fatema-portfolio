@@ -314,3 +314,50 @@ html[dir="rtl"] .ch-facts .v{font-family:var(--ar);line-height:1.6}
 .cert-cap{text-align:start}
 html[dir="rtl"] .cert-cap,html[dir="rtl"] .cert-cap b,html[dir="rtl"] .cert-cap span{text-align:right}
 html[dir="ltr"] .cert-cap,html[dir="ltr"] .cert-cap b,html[dir="ltr"] .cert-cap span{text-align:left}
+
+/* interactive PowerPoint */
+.decks{padding:clamp(56px,7vw,104px) clamp(20px,4vw,64px);border-top:1px solid var(--line)}
+.deck-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(16px,2.4vw,28px)}
+.deck{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:3px;overflow:hidden}
+.deck-thumb{position:relative;display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--line);background:#EADCC6;aspect-ratio:16/9;overflow:hidden;cursor:pointer;font:inherit}
+.deck-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.deck:hover .deck-thumb img{transform:scale(1.03)}
+.deck-body{display:grid;gap:8px;padding:20px 22px 22px;align-content:start}
+.deck-title{font-family:var(--serif);font-weight:700;font-size:21px;line-height:1.2}
+.deck-line{font-size:14px;color:var(--ink-soft)}
+.deck-meta{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.deck-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.deck-btn{display:inline-block;border:1px solid rgba(123,31,53,.45);background:transparent;color:var(--maroon);text-decoration:none;font:inherit;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:12px 18px;border-radius:2px;cursor:pointer;transition:.22s}
+.deck-btn:hover{border-color:var(--maroon);background:rgba(123,31,53,.06)}
+.deck-btn.ghost{background:var(--maroon);border-color:var(--maroon);color:var(--paper)}
+.deck-btn.ghost:hover{background:var(--maroon-deep);border-color:var(--maroon-deep)}
+.deck-note{margin-top:22px;font-size:13px;color:var(--ink-soft);max-width:68ch;line-height:1.65}
+#deckview-img{max-width:100%;max-height:100%;background:#fff;box-shadow:0 34px 70px -34px #000}
+.deck-dl{border:1px solid rgba(251,244,231,.4);color:var(--paper);text-decoration:none;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;padding:8px 14px;border-radius:2px;transition:.2s;white-space:nowrap}
+.deck-dl:hover{border-color:var(--paper);background:rgba(251,244,231,.12)}
+html[dir="rtl"] .deck-title{font-family:var(--ar);letter-spacing:0;line-height:1.5}
+html[dir="rtl"] .deck-line{font-family:var(--ar);line-height:1.75}
+html[dir="rtl"] .deck-btn,html[dir="rtl"] .deck-dl,html[dir="rtl"] .deck-meta{letter-spacing:0;text-transform:none;font-size:12.5px}
+@media (max-width:900px){
+  .decks{padding:44px 20px 56px}
+  .deck-grid{grid-template-columns:1fr}
+  .deck-body{padding:16px 18px 18px}
+  .deck-title{font-size:19px}
+  .deck-actions{gap:8px}
+  .deck-btn{flex:1 1 auto;text-align:center;padding:13px 12px}
+  .deckview .viewer-stage{padding:10px 8px 68px}
+  .deckview .viewer-tools{gap:10px}
+  .deck-dl{padding:7px 10px;font-size:10px}
+}
+/* the Open chip sits top-left on a deck cover so it never covers the deck's own Start button */
+.deck-thumb .mat-play{top:14px;bottom:auto;right:auto;left:14px}
+html[dir="rtl"] .deck-thumb .mat-play{left:auto;right:14px}
+/* the deck viewer: a flex column so the bar can wrap on a phone without the slide overflowing */
+.deckview[open]{display:flex;flex-direction:column}
+.deckview .viewer-stage{flex:1 1 auto;height:auto;min-height:0}
+@media (max-width:600px){
+  .deckview .viewer-bar{flex-wrap:wrap;gap:8px;padding:10px 14px}
+  .deckview .viewer-title{flex:1 1 100%;font-size:10.5px;letter-spacing:.12em}
+  .deckview .viewer-tools{width:100%;justify-content:space-between;gap:8px}
+  .deckview .viewer-count{font-size:10.5px}
+}

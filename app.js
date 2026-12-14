@@ -135,6 +135,20 @@ var MATERIALS = [
    line:{en:"Twelve slides: the heavy letters and the light ones, and how each is said.", ar:"١٢ شريحة: الحروف المفخّمة والمرقّقة، وكيف يُنطق كل واحد."}},
 ];
 
+// Interactive PowerPoint decks. Each one is hosted twice: as slide images so a
+// reader can page through it in the browser, and as the real .pptx to download
+// and present. Counts must match the number of images in each folder.
+var DECKS = [
+  {id:'nabr', dir:'assets/decks/nabr', count:36, file:'assets/decks/an-nabr-interactive.pptx',
+   title:{en:'The accent (An-Nabr)', ar:'النبر'},
+   line:{en:'The accent in recitation: what it is, the five places it appears in the Qur\u2019an, the two exceptions, and a quiz at the end.',
+         ar:'النبر في التلاوة: تعريفه، والمواضع الخمسة التي يظهر فيها في القرآن، والاستثناءان، ثم اختبار قصير.'}},
+  {id:'ghun', dir:'assets/decks/ghun', count:25, file:'assets/decks/ghunnah-interactive.pptx',
+   title:{en:'Ghunnah', ar:'الغنّة'},
+   line:{en:'What the ghunnah is, how it is pronounced, the four kinds with their examples, then a revision table and a quiz.',
+         ar:'الغنّة: ما هي، وكيف تنطق، وأنواعها الأربعة بأمثلتها، ثم مراجعة سريعة واختبار قصير.'}},
+];
+
 (function () {
   var root = document.documentElement;
   var lang = 'en';
@@ -190,6 +204,7 @@ var MATERIALS = [
     document.querySelector('.lang').setAttribute('aria-label', lang === 'ar' ? 'Switch to English' : 'التبديل للعربية');
     soundBtn.setAttribute('aria-label', soundOn ? (lang === 'ar' ? 'إيقاف الصوت' : 'Turn sound off') : (lang === 'ar' ? 'تشغيل الصوت' : 'Turn sound on'));
     renderMaterials();
+    renderDecks();
     renderVideos();
   }
 
@@ -382,6 +397,83 @@ var MATERIALS = [
     });
   }
 
+
+  /* interactive PowerPoint decks */
+  var deckGrid = document.getElementById('deck-grid');
+  var deckView = document.getElementById('deckview');
+  var dvImg = document.getElementById('deckview-img');
+  var dvTitle = document.getElementById('deckview-title');
+  var dvCount = document.getElementById('deckview-count');
+  var dvDl = document.getElementById('deckview-dl');
+  var dvIndex = 0, dvDeck = null;
+  function dvNum(n) { return lang === 'ar' ? arDigits(n) : String(n); }
+  function dvShow() {
+    if (!dvDeck) return;
+    var n = dvIndex + 1;
+    dvImg.src = dvDeck.dir + '/' + pad2(n) + '.webp';
+    dvImg.alt = t(dvDeck.title) + (lang === 'ar' ? ' — شريحة ' : ' — slide ') + n;
+    dvTitle.textContent = t(dvDeck.title);
+    dvCount.textContent = dvNum(n) + ' / ' + dvNum(dvDeck.count);
+    dvDl.href = dvDeck.file;
+    dvDl.setAttribute('download', dvDeck.file.split('/').pop());
+  }
+  function dvOpen(i) {
+    dvDeck = DECKS[i];
+    if (!dvDeck) return;
+    dvIndex = 0;
+    dvShow();
+    if (deckView.showModal) { try { deckView.showModal(); } catch (e) { deckView.setAttribute('open', ''); } }
+    else deckView.setAttribute('open', '');
+  }
+  function dvStep(d) { if (!dvDeck) return; dvIndex = (dvIndex + d + dvDeck.count) % dvDeck.count; dvShow(); }
+  function dvClose() { if (deckView.close) deckView.close(); else deckView.removeAttribute('open'); }
+
+  function renderDecks() {
+    if (!deckGrid) return;
+    deckGrid.innerHTML = '';
+    DECKS.forEach(function (d, i) {
+      var card = document.createElement('article');
+      card.className = 'deck';
+      card.innerHTML = '<button class="deck-thumb" type="button" data-deck="' + i + '"><img alt="" loading="lazy"><span class="mat-play"></span></button>' +
+        '<div class="deck-body"><h3 class="deck-title"></h3><p class="deck-line"></p><p class="deck-meta"></p>' +
+        '<div class="deck-actions"><button class="deck-btn" type="button" data-deck="' + i + '"></button>' +
+        '<a class="deck-btn ghost"></a></div></div>';
+      var img = card.querySelector('img');
+      img.src = d.dir + '/cover.webp';
+      img.alt = t(d.title) + (lang === 'ar' ? ' — غلاف العرض' : ' — the deck cover');
+      card.querySelector('.mat-play').textContent = lang === 'ar' ? 'افتح' : 'Open';
+      card.querySelector('.deck-title').textContent = t(d.title);
+      card.querySelector('.deck-line').textContent = t(d.line);
+      card.querySelector('.deck-meta').textContent = lang === 'ar'
+        ? arDigits(d.count) + ' شريحة · ملف pptx'
+        : d.count + ' slides · .pptx file';
+      card.querySelector('.deck-btn').textContent = lang === 'ar' ? 'تنقّل في العرض' : 'Page through it';
+      var dl = card.querySelector('.deck-btn.ghost');
+      dl.href = d.file;
+      dl.setAttribute('download', d.file.split('/').pop());
+      dl.textContent = lang === 'ar' ? 'نزّل الملف .pptx' : 'Download .pptx';
+      deckGrid.appendChild(card);
+    });
+    if (dvDeck) dvShow();
+  }
+
+  if (deckGrid && deckView) {
+    deckGrid.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-deck]');
+      if (b) { e.preventDefault(); dvOpen(+b.dataset.deck); }
+    });
+    document.querySelector('.dv-close').addEventListener('click', dvClose);
+    document.querySelector('.dv-prev').addEventListener('click', function () { dvStep(-1); });
+    document.querySelector('.dv-next').addEventListener('click', function () { dvStep(1); });
+    deckView.addEventListener('click', function (e) { if (e.target === deckView) dvClose(); });
+    document.addEventListener('keydown', function (e) {
+      if (!deckView.open) return;
+      var rtl = document.documentElement.dir === 'rtl';
+      if (e.key === 'ArrowRight') dvStep(rtl ? -1 : 1);
+      else if (e.key === 'ArrowLeft') dvStep(rtl ? 1 : -1);
+      else if (e.key === 'Escape') dvClose();
+    });
+  }
 
   var certBox = document.getElementById('certbox'), certImg = document.getElementById('certbox-img');
   if (certBox && certImg) {

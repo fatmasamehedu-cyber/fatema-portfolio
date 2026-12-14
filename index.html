@@ -18,7 +18,7 @@
 <meta name="twitter:title" content="Fatema Sameh — Arabic &amp; Qur'an teacher">
 <meta name="twitter:description" content="Arabic and Qur'an for non-Arabic speakers: hadith story videos, picture books, a play-based learning site and a live whiteboard.">
 <meta name="twitter:image" content="https://fatmasamehedu-cyber.github.io/fatema-portfolio/assets/og-cover.jpg">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -32,6 +32,7 @@
     <a href="#channel" data-en="Channel" data-ar="القناة">Channel</a>
     <a href="#work" data-en="Work" data-ar="الأعمال">Work</a>
     <a href="#materials" data-en="Materials" data-ar="موادّ">Materials</a>
+    <a href="#decks" data-en="PowerPoint" data-ar="بوربوينت">PowerPoint</a>
     <a class="vid-link is-off" href="#videos" data-en="Videos" data-ar="فيديوهات">Videos</a>
     <a href="#teacher" data-en="The teacher" data-ar="المعلمة">The teacher</a>
     <a href="#credentials" data-en="Credentials" data-ar="الشهادات">Credentials</a>
@@ -111,6 +112,15 @@
     <p data-en="Decks I teach from. Open one and page through it." data-ar="شرائح أُدرّس منها. افتح واحدة وتنقّل فيها.">Decks I teach from. Open one and page through it.</p>
   </div>
   <div class="mat-grid" id="mat-grid"></div>
+</section>
+
+<section class="decks" id="decks">
+  <div class="sec-head">
+    <h2 data-en="Interactive PowerPoint" data-ar="الباوربوينت التفاعلي">Interactive PowerPoint</h2>
+    <p data-en="Two lessons I built as decks that answer back. Every button on a slide is real: choose an answer and the deck tells you whether it is right. Page through a deck here, or download it and present it in PowerPoint." data-ar="درسان بنيتهما عروضًا تفاعلية تجيب عن نفسها. كل زرّ في الشريحة يعمل فعلًا: تختار إجابة فيخبرك العرض أهي صحيحة أم لا. تنقّل في العرض من هنا، أو نزّل الملف واعرضه في باوربوينت.">Two lessons I built as decks that answer back. Every button on a slide is real: choose an answer and the deck tells you whether it is right. Page through a deck here, or download it and present it in PowerPoint.</p>
+  </div>
+  <div class="deck-grid" id="deck-grid"></div>
+  <p class="deck-note" data-en="Both files are .pptx. The buttons, the quiz and the branching work when the file is presented in PowerPoint, Google Slides or Keynote." data-ar="الملفّان بصيغة pptx. الأزرار والاختبار والانتقال بين الإجابات تعمل عند عرض الملف في باوربوينت أو جوجل سلايدز أو كينوت.">Both files are .pptx. The buttons, the quiz and the branching work when the file is presented in PowerPoint, Google Slides or Keynote.</p>
 </section>
 
 <section class="videos is-off" id="videos">
@@ -219,6 +229,24 @@
   <div class="player-stage" id="player-stage"></div>
 </dialog>
 
-<script src="app.js?v=8"></script>
+<dialog class="viewer deckview" id="deckview">
+  <div class="viewer-bar">
+    <p class="viewer-title" id="deckview-title"></p>
+    <div class="viewer-tools">
+      <span class="viewer-count" id="deckview-count"></span>
+      <a class="deck-dl" id="deckview-dl" href="#" download>
+        <span data-en="Download .pptx" data-ar="نزّل الملف .pptx">Download .pptx</span>
+      </a>
+      <button class="viewer-close dv-close" type="button" aria-label="Close">×</button>
+    </div>
+  </div>
+  <div class="viewer-stage">
+    <button class="viewer-nav prev dv-prev" type="button" aria-label="Previous slide">‹</button>
+    <img id="deckview-img" alt="">
+    <button class="viewer-nav next dv-next" type="button" aria-label="Next slide">›</button>
+  </div>
+</dialog>
+
+<script src="app.js?v=9"></script>
 </body>
 </html>
